@@ -57,3 +57,13 @@ export function getStockStatus(
   if (stock <= lowStockThreshold) return "low_stock";
   return "in_stock";
 }
+
+/** Validates internal redirect targets to prevent open-redirect vulnerabilities. */
+export function sanitizeRedirectPath(
+  nextPath: string | null | undefined
+): string {
+  if (!nextPath || !nextPath.startsWith("/") || nextPath.startsWith("//")) {
+    return "/";
+  }
+  return nextPath;
+}

@@ -61,7 +61,8 @@ export const productSchema = z.object({
   description: z.string().trim().min(10, "Description must be at least 10 characters").max(2000),
   price: z.coerce.number().positive("Price must be greater than 0"),
   compareAtPrice: z
-    .union([z.coerce.number().positive(), z.literal(""), z.null(), z.undefined()])
+    .union([z.literal(""), z.null(), z.undefined(), z.coerce.number().positive()])
+    .optional()
     .transform((val) => (typeof val === "number" ? val : null)),
   categoryId: z.string().trim().min(1, "Category is required"),
   images: z.array(z.string().trim().min(1)).min(1, "At least one product image is required"),

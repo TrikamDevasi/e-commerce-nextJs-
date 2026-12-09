@@ -40,7 +40,7 @@ export async function PATCH(
           isActive: data.isActive,
         },
       },
-      { new: true }
+      { returnDocument: "after" }
     ).lean();
 
     if (!updated) {

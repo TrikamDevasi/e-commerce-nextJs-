@@ -357,7 +357,7 @@ export async function ensureCatalogSeeded(): Promise<void> {
       const created = await CategoryModel.findOneAndUpdate(
         { slug: cat.slug },
         { $setOnInsert: { ...cat, isActive: true } },
-        { upsert: true, new: true }
+        { upsert: true, returnDocument: "after" }
       );
       categoryMap.set(cat.slug, { _id: created._id, name: created.name });
     }

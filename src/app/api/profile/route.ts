@@ -30,7 +30,7 @@ export async function PATCH(request: Request) {
           ...(data.shippingAddress ? { shippingAddress: data.shippingAddress } : {}),
         },
       },
-      { new: true }
+      { returnDocument: "after" }
     )
       .select("-passwordHash")
       .lean();

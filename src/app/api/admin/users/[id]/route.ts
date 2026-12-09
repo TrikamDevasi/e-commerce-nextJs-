@@ -39,7 +39,7 @@ export async function PATCH(
     const updated = await UserModel.findByIdAndUpdate(
       id,
       { $set: updateSet },
-      { new: true }
+      { returnDocument: "after" }
     )
       .select("-passwordHash")
       .lean();

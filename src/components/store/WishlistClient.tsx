@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Heart } from "lucide-react";
 import { ProductCard } from "@/components/store/ProductCard";
@@ -17,44 +17,44 @@ export function WishlistClient({
   isAuthenticated,
 }: WishlistClientProps) {
   const { wishlistIds, hydrated } = useStore();
-  const [products, setProducts] = useState<ProductDTO[]>(initialProducts);
-  const [loading, setLoading] = useState(!isAuthenticated);
+  const [guestCatalog, setGuestCatalog] = useState<ProductDTO[] | null>(null);
 
   useEffect(() => {
-    if (isAuthenticated) {
-      setProducts(
-        initialProducts.filter((p) => wishlistIds.includes(p.id))
-      );
-      return;
-    }
-
-    if (!hydrated) return;
-
-    if (wishlistIds.length === 0) {
-      setProducts([]);
-      setLoading(false);
-      return;
-    }
+    if (isAuthenticated || !hydrated || wishlistIds.length === 0) return;
+    if (guestCatalog !== null) return;
 
     let cancelled = false;
-    setLoading(true);
     fetch("/api/products?limit=48")
       .then((res) => res.json())
       .then((data: { products?: ProductDTO[] }) => {
-        if (cancelled) return;
-        const all = data.products ?? [];
-        setProducts(all.filter((p) => wishlistIds.includes(p.id)));
+        if (!cancelled) {
+          setGuestCatalog(data.products ?? []);
+        }
       })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
+      .catch(() => {
+        if (!cancelled) setGuestCatalog([]);
       });
 
     return () => {
       cancelled = true;
     };
-  }, [isAuthenticated, initialProducts, wishlistIds, hydrated]);
+  }, [isAuthenticated, hydrated, wishlistIds.length, guestCatalog]);
 
-  if (loading || !hydrated) {
+  const products = useMemo(() => {
+    if (isAuthenticated) {
+      return initialProducts.filter((p) => wishlistIds.includes(p.id));
+    }
+    if (!guestCatalog) return [];
+    return guestCatalog.filter((p) => wishlistIds.includes(p.id));
+  }, [isAuthenticated, initialProducts, guestCatalog, wishlistIds]);
+
+  const isLoadingGuest =
+    !isAuthenticated &&
+    hydrated &&
+    wishlistIds.length > 0 &&
+    guestCatalog === null;
+
+  if (!hydrated || isLoadingGuest) {
     return (
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {[1, 2, 3, 4].map((item) => (

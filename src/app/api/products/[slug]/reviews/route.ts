@@ -35,7 +35,7 @@ export async function POST(
           comment: data.comment,
         },
       },
-      { upsert: true, new: true }
+      { upsert: true, returnDocument: "after" }
     );
 
     const stats = await ReviewModel.aggregate<{

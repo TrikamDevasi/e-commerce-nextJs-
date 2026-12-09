@@ -158,10 +158,4 @@ export async function requireApiAdmin(): Promise<
   return { user: authResult.user };
 }
 
-/** Validates internal redirect targets to prevent open-redirect vulnerabilities. */
-export function sanitizeRedirectPath(nextPath: string | null | undefined): string {
-  if (!nextPath || !nextPath.startsWith("/") || nextPath.startsWith("//")) {
-    return "/";
-  }
-  return nextPath;
-}
+export { sanitizeRedirectPath } from "@/lib/format";

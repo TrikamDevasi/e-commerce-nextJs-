@@ -83,7 +83,7 @@ export async function PATCH(
           specs: data.specs,
         },
       },
-      { new: true }
+      { returnDocument: "after" }
     ).lean();
 
     if (!updated) {

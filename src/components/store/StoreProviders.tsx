@@ -4,14 +4,101 @@ import React, {
   createContext,
   useCallback,
   useContext,
-  useEffect,
   useMemo,
   useState,
+  useSyncExternalStore,
 } from "react";
 import type { CartItem } from "@/types/store";
 
 const CART_STORAGE_KEY = "kanso_cart_v1";
 const WISHLIST_STORAGE_KEY = "kanso_wishlist_v1";
+const STORE_EVENT = "kanso-local-store-change";
+
+const EMPTY_CART: CartItem[] = [];
+const EMPTY_WISHLIST: string[] = [];
+
+let cachedCartRaw: string | null = null;
+let cachedCartParsed: CartItem[] = EMPTY_CART;
+
+let cachedWishRaw: string | null = null;
+let cachedWishParsed: string[] = EMPTY_WISHLIST;
+
+function subscribeStorage(callback: () => void): () => void {
+  if (typeof window === "undefined") return () => {};
+  const handler = () => callback();
+  window.addEventListener("storage", handler);
+  window.addEventListener(STORE_EVENT, handler);
+  return () => {
+    window.removeEventListener("storage", handler);
+    window.removeEventListener(STORE_EVENT, handler);
+  };
+}
+
+function subscribeNoop(): () => void {
+  return () => {};
+}
+
+function readCartSnapshot(): CartItem[] {
+  if (typeof window === "undefined") return EMPTY_CART;
+  try {
+    const raw = window.localStorage.getItem(CART_STORAGE_KEY);
+    if (raw === cachedCartRaw) return cachedCartParsed;
+    cachedCartRaw = raw;
+    if (!raw) {
+      cachedCartParsed = EMPTY_CART;
+      return cachedCartParsed;
+    }
+    const parsed = JSON.parse(raw) as CartItem[];
+    cachedCartParsed = Array.isArray(parsed) ? parsed : EMPTY_CART;
+    return cachedCartParsed;
+  } catch {
+    return EMPTY_CART;
+  }
+}
+
+function writeCartSnapshot(next: CartItem[]) {
+  if (typeof window === "undefined") return;
+  try {
+    const raw = JSON.stringify(next);
+    cachedCartRaw = raw;
+    cachedCartParsed = next;
+    window.localStorage.setItem(CART_STORAGE_KEY, raw);
+    window.dispatchEvent(new Event(STORE_EVENT));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+function readWishlistSnapshot(): string[] {
+  if (typeof window === "undefined") return EMPTY_WISHLIST;
+  try {
+    const raw = window.localStorage.getItem(WISHLIST_STORAGE_KEY);
+    if (raw === cachedWishRaw) return cachedWishParsed;
+    cachedWishRaw = raw;
+    if (!raw) {
+      cachedWishParsed = EMPTY_WISHLIST;
+      return cachedWishParsed;
+    }
+    const parsed = JSON.parse(raw) as string[];
+    cachedWishParsed = Array.isArray(parsed) ? parsed : EMPTY_WISHLIST;
+    return cachedWishParsed;
+  } catch {
+    return EMPTY_WISHLIST;
+  }
+}
+
+function writeWishlistSnapshot(next: string[]) {
+  if (typeof window === "undefined") return;
+  try {
+    const raw = JSON.stringify(next);
+    cachedWishRaw = raw;
+    cachedWishParsed = next;
+    window.localStorage.setItem(WISHLIST_STORAGE_KEY, raw);
+    window.dispatchEvent(new Event(STORE_EVENT));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
 
 interface AddToCartInput {
   productId: string;
@@ -53,74 +140,49 @@ export function StoreProviders({
   initialWishlistIds = [],
   isAuthenticated,
 }: StoreProvidersProps) {
-  const [items, setItems] = useState<CartItem[]>([]);
-  const [wishlistIds, setWishlistIds] = useState<string[]>(initialWishlistIds);
+  const hydrated = useSyncExternalStore(
+    subscribeNoop,
+    () => true,
+    () => false
+  );
+
+  const items = useSyncExternalStore(
+    subscribeStorage,
+    readCartSnapshot,
+    () => EMPTY_CART
+  );
+
+  const guestWishlist = useSyncExternalStore(
+    subscribeStorage,
+    readWishlistSnapshot,
+    () => EMPTY_WISHLIST
+  );
+
+  const [authWishlistIds, setAuthWishlistIds] =
+    useState<string[]>(initialWishlistIds);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  const [hydrated, setHydrated] = useState(false);
 
-  useEffect(() => {
-    try {
-      const rawCart = window.localStorage.getItem(CART_STORAGE_KEY);
-      if (rawCart) {
-        const parsed = JSON.parse(rawCart) as CartItem[];
-        if (Array.isArray(parsed)) {
-          setItems(parsed);
-        }
-      }
-      if (!isAuthenticated) {
-        const rawWish = window.localStorage.getItem(WISHLIST_STORAGE_KEY);
-        if (rawWish) {
-          const parsedWish = JSON.parse(rawWish) as string[];
-          if (Array.isArray(parsedWish)) {
-            setWishlistIds(parsedWish);
-          }
-        }
-      }
-    } catch {
-      // Ignore malformed storage
-    } finally {
-      setHydrated(true);
-    }
-  }, [isAuthenticated]);
-
-  useEffect(() => {
-    if (!hydrated) return;
-    try {
-      window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
-    } catch {
-      // Ignore storage quota issues
-    }
-  }, [items, hydrated]);
-
-  useEffect(() => {
-    if (!hydrated || isAuthenticated) return;
-    try {
-      window.localStorage.setItem(
-        WISHLIST_STORAGE_KEY,
-        JSON.stringify(wishlistIds)
-      );
-    } catch {
-      // Ignore storage quota issues
-    }
-  }, [wishlistIds, hydrated, isAuthenticated]);
+  const wishlistIds = isAuthenticated ? authWishlistIds : guestWishlist;
 
   const openDrawer = useCallback(() => setIsDrawerOpen(true), []);
   const closeDrawer = useCallback(() => setIsDrawerOpen(false), []);
 
-  const addItem = useCallback(
-    (product: AddToCartInput, quantity = 1) => {
-      if (product.stock <= 0) return;
-      setItems((prev) => {
-        const existing = prev.find((i) => i.productId === product.productId);
-        if (existing) {
-          const nextQty = Math.min(existing.quantity + quantity, product.stock);
-          return prev.map((i) =>
-            i.productId === product.productId
-              ? { ...i, quantity: nextQty, stock: product.stock, price: product.price }
-              : i
-          );
-        }
-        return [
+  const addItem = useCallback((product: AddToCartInput, quantity = 1) => {
+    if (product.stock <= 0) return;
+    const prev = readCartSnapshot();
+    const existing = prev.find((i) => i.productId === product.productId);
+    const next = existing
+      ? prev.map((i) =>
+          i.productId === product.productId
+            ? {
+                ...i,
+                quantity: Math.min(i.quantity + quantity, product.stock),
+                stock: product.stock,
+                price: product.price,
+              }
+            : i
+        )
+      : [
           ...prev,
           {
             productId: product.productId,
@@ -133,31 +195,30 @@ export function StoreProviders({
             stock: product.stock,
           },
         ];
-      });
-      setIsDrawerOpen(true);
-    },
-    []
-  );
+    writeCartSnapshot(next);
+    setIsDrawerOpen(true);
+  }, []);
 
   const updateQuantity = useCallback((productId: string, quantity: number) => {
-    setItems((prev) => {
-      if (quantity <= 0) {
-        return prev.filter((item) => item.productId !== productId);
-      }
-      return prev.map((item) =>
-        item.productId === productId
-          ? { ...item, quantity: Math.min(quantity, item.stock) }
-          : item
-      );
-    });
+    const prev = readCartSnapshot();
+    const next =
+      quantity <= 0
+        ? prev.filter((item) => item.productId !== productId)
+        : prev.map((item) =>
+            item.productId === productId
+              ? { ...item, quantity: Math.min(quantity, item.stock) }
+              : item
+          );
+    writeCartSnapshot(next);
   }, []);
 
   const removeItem = useCallback((productId: string) => {
-    setItems((prev) => prev.filter((item) => item.productId !== productId));
+    const prev = readCartSnapshot();
+    writeCartSnapshot(prev.filter((item) => item.productId !== productId));
   }, []);
 
   const clearCart = useCallback(() => {
-    setItems([]);
+    writeCartSnapshot([]);
   }, []);
 
   const isWishlisted = useCallback(
@@ -168,10 +229,11 @@ export function StoreProviders({
   const toggleWishlist = useCallback(
     async (productId: string) => {
       if (isAuthenticated) {
-        const optimisticNext = wishlistIds.includes(productId)
-          ? wishlistIds.filter((id) => id !== productId)
-          : [...wishlistIds, productId];
-        setWishlistIds(optimisticNext);
+        const prev = authWishlistIds;
+        const optimisticNext = prev.includes(productId)
+          ? prev.filter((id) => id !== productId)
+          : [...prev, productId];
+        setAuthWishlistIds(optimisticNext);
 
         try {
           const res = await fetch("/api/wishlist", {
@@ -182,23 +244,22 @@ export function StoreProviders({
           if (res.ok) {
             const data = (await res.json()) as { wishlistIds?: string[] };
             if (Array.isArray(data.wishlistIds)) {
-              setWishlistIds(data.wishlistIds);
+              setAuthWishlistIds(data.wishlistIds);
             }
           }
         } catch {
-          // Revert on network failure
-          setWishlistIds(wishlistIds);
+          setAuthWishlistIds(prev);
         }
         return;
       }
 
-      setWishlistIds((prev) =>
-        prev.includes(productId)
-          ? prev.filter((id) => id !== productId)
-          : [...prev, productId]
-      );
+      const prevGuest = readWishlistSnapshot();
+      const nextGuest = prevGuest.includes(productId)
+        ? prevGuest.filter((id) => id !== productId)
+        : [...prevGuest, productId];
+      writeWishlistSnapshot(nextGuest);
     },
-    [isAuthenticated, wishlistIds]
+    [isAuthenticated, authWishlistIds]
   );
 
   const itemCount = useMemo(

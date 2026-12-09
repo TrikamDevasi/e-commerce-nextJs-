@@ -34,7 +34,7 @@ export async function PATCH(
             : {}),
         },
       },
-      { new: true }
+      { returnDocument: "after" }
     ).lean();
 
     if (!updated) {

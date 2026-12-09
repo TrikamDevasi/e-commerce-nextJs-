@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import { ProductCard } from "@/components/store/ProductCard";
@@ -48,13 +48,6 @@ export function CatalogExplorer({
   const [minPrice, setMinPrice] = useState(initialFilters.minPrice);
   const [maxPrice, setMaxPrice] = useState(initialFilters.maxPrice);
   const [inStock, setInStock] = useState(initialFilters.inStock);
-
-  useEffect(() => {
-    setProducts(initialProducts);
-    setTotal(initialTotal);
-    setPage(initialPage);
-    setTotalPages(initialTotalPages);
-  }, [initialProducts, initialTotal, initialPage, initialTotalPages]);
 
   async function applyFilters(overrides?: {
     q?: string;

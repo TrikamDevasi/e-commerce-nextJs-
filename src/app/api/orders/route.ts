@@ -113,7 +113,7 @@ export async function POST(request: Request) {
           stock: { $gte: item.quantity },
         },
         { $inc: { stock: -item.quantity } },
-        { new: true }
+        { returnDocument: "after" }
       );
 
       if (!updated) {
