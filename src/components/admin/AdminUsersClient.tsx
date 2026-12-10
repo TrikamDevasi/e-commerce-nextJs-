@@ -69,54 +69,56 @@ export function AdminUsersClient({
   return (
     <div className="space-y-6">
       <div className="relative max-w-sm">
-        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
+        <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#A1A1AA]" />
         <input
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search users by name or email..."
-          className="w-full rounded-lg border border-stone-300 bg-white py-2 pl-9 pr-3 text-sm"
+          className="ds-input pl-10"
         />
       </div>
 
       {error && (
-        <div className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
+        <div className="rounded-[4px] border border-[#FF6B6B] px-4 py-3 text-sm text-[#FF6B6B]">
           {error}
         </div>
       )}
 
-      <div className="overflow-hidden rounded-xl border border-stone-200 bg-white">
+      <div className="overflow-hidden rounded-[8px] border border-[#374151] bg-[#212121]">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-stone-200 bg-stone-50 text-xs text-stone-500">
+            <thead className="border-b border-[#374151] bg-[#1A1A1A] text-xs text-[#A1A1AA]">
               <tr>
-                <th className="px-5 py-3 font-medium">User</th>
-                <th className="px-5 py-3 font-medium">Orders</th>
-                <th className="px-5 py-3 font-medium">Spent</th>
-                <th className="px-5 py-3 font-medium">Role</th>
-                <th className="px-5 py-3 font-medium">Account Status</th>
+                <th className="px-5 py-3 font-normal">User</th>
+                <th className="px-5 py-3 font-normal">Orders</th>
+                <th className="px-5 py-3 font-normal">Spent</th>
+                <th className="px-5 py-3 font-normal">Role</th>
+                <th className="px-5 py-3 font-normal">Account Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-100">
+            <tbody className="divide-y divide-[#374151]">
               {filtered.map((user) => {
                 const isSelf = user.id === currentAdminId;
                 return (
-                  <tr key={user.id} className="hover:bg-stone-50/70">
+                  <tr key={user.id} className="hover:bg-[#1A1A1A]">
                     <td className="px-5 py-3.5">
-                      <p className="font-medium text-stone-950">
+                      <p className="text-[#FDFDFD]">
                         {user.name}{" "}
                         {isSelf && (
-                          <span className="ml-1 rounded bg-stone-100 px-1.5 py-0.5 text-[10px] text-stone-600">
+                          <span className="ml-1 rounded-[4px] border border-[#374151] px-1.5 py-0.5 text-xs text-[#9E9EFF]">
                             You
                           </span>
                         )}
                       </p>
-                      <p className="text-xs text-stone-500">{user.email}</p>
+                      <p className="font-mono text-xs text-[#A1A1AA]">
+                        {user.email}
+                      </p>
                     </td>
-                    <td className="px-5 py-3.5 text-xs text-stone-700">
+                    <td className="px-5 py-3.5 font-mono text-xs text-[#FDFDFD]">
                       {user.orderCount}
                     </td>
-                    <td className="px-5 py-3.5 font-medium text-stone-950">
+                    <td className="px-5 py-3.5 font-mono text-xs text-[#FDFDFD]">
                       {formatCurrency(user.totalSpent)}
                     </td>
                     <td className="px-5 py-3.5">
@@ -129,7 +131,7 @@ export function AdminUsersClient({
                             role: e.target.value as "customer" | "admin",
                           })
                         }
-                        className="rounded-md border border-stone-300 bg-white px-2.5 py-1 text-xs disabled:opacity-50 cursor-pointer"
+                        className="rounded-[4px] border border-[#374151] bg-[#212121] px-2.5 py-1 text-xs text-[#FDFDFD] disabled:opacity-40 cursor-pointer"
                       >
                         <option value="customer">customer</option>
                         <option value="admin">admin</option>
@@ -142,10 +144,10 @@ export function AdminUsersClient({
                         onClick={() =>
                           updateUser(user.id, { isActive: !user.isActive })
                         }
-                        className={`rounded-full px-2.5 py-0.5 text-xs font-medium disabled:opacity-50 cursor-pointer ${
+                        className={`rounded-[4px] border px-2.5 py-0.5 text-xs disabled:opacity-40 cursor-pointer ${
                           user.isActive
-                            ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                            : "bg-rose-50 text-rose-800 border border-rose-200"
+                            ? "border-[#9E9EFF]/60 text-[#9E9EFF]"
+                            : "border-[#FF6B6B]/60 text-[#FF6B6B]"
                         }`}
                       >
                         {user.isActive ? "Active" : "Suspended"}
@@ -158,7 +160,7 @@ export function AdminUsersClient({
                 <tr>
                   <td
                     colSpan={5}
-                    className="px-5 py-10 text-center text-sm text-stone-500"
+                    className="px-5 py-10 text-center text-sm font-light text-[#A1A1AA]"
                   >
                     No users match your search.
                   </td>

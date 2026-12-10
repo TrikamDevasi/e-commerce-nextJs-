@@ -67,10 +67,10 @@ export function AdminInventoryClient({
             key={tab.key}
             type="button"
             onClick={() => setFilter(tab.key)}
-            className={`rounded-full px-3.5 py-1.5 text-xs font-medium cursor-pointer transition-colors ${
+            className={`rounded-[4px] border px-3.5 py-1.5 text-xs cursor-pointer transition-colors ${
               filter === tab.key
-                ? "bg-stone-900 text-white"
-                : "border border-stone-200 bg-white text-stone-700 hover:bg-stone-50"
+                ? "border-[#FDFDFD] bg-[#FDFDFD] text-[#212121]"
+                : "border-[#374151] bg-transparent text-[#A1A1AA] hover:border-[#FDFDFD] hover:text-[#FDFDFD]"
             }`}
           >
             {tab.label}
@@ -79,56 +79,56 @@ export function AdminInventoryClient({
       </div>
 
       {error && (
-        <div className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
+        <div className="rounded-[4px] border border-[#FF6B6B] px-4 py-3 text-sm text-[#FF6B6B]">
           {error}
         </div>
       )}
 
-      <div className="overflow-hidden rounded-xl border border-stone-200 bg-white">
+      <div className="overflow-hidden rounded-[8px] border border-[#374151] bg-[#212121]">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-stone-200 bg-stone-50 text-xs text-stone-500">
+            <thead className="border-b border-[#374151] bg-[#1A1A1A] text-xs text-[#A1A1AA]">
               <tr>
-                <th className="px-5 py-3 font-medium">Product</th>
-                <th className="px-5 py-3 font-medium">SKU</th>
-                <th className="px-5 py-3 font-medium">Status</th>
-                <th className="px-5 py-3 font-medium">Threshold</th>
-                <th className="px-5 py-3 font-medium">Available Units</th>
-                <th className="px-5 py-3 font-medium text-right">Update</th>
+                <th className="px-5 py-3 font-normal">Product</th>
+                <th className="px-5 py-3 font-normal">SKU</th>
+                <th className="px-5 py-3 font-normal">Status</th>
+                <th className="px-5 py-3 font-normal">Threshold</th>
+                <th className="px-5 py-3 font-normal">Available Units</th>
+                <th className="px-5 py-3 font-normal text-right">Update</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-100">
+            <tbody className="divide-y divide-[#374151]">
               {filtered.map((product) => {
                 const status = getStockStatus(
                   product.stock,
                   product.lowStockThreshold
                 );
                 return (
-                  <tr key={product.id} className="hover:bg-stone-50/70">
-                    <td className="px-5 py-3.5 font-medium text-stone-950">
+                  <tr key={product.id} className="hover:bg-[#1A1A1A]">
+                    <td className="px-5 py-3.5 text-[#FDFDFD]">
                       {product.name}
                     </td>
-                    <td className="px-5 py-3.5 font-mono text-xs text-stone-500">
+                    <td className="px-5 py-3.5 font-mono text-xs text-[#A1A1AA]">
                       {product.sku}
                     </td>
                     <td className="px-5 py-3.5">
                       {status === "in_stock" && (
-                        <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 border border-emerald-200">
+                        <span className="rounded-[4px] border border-[#374151] px-2.5 py-0.5 text-xs text-[#FDFDFD]">
                           Healthy
                         </span>
                       )}
                       {status === "low_stock" && (
-                        <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-800 border border-amber-200">
+                        <span className="rounded-[4px] border border-[#9E9EFF]/60 px-2.5 py-0.5 text-xs text-[#9E9EFF]">
                           Low Stock
                         </span>
                       )}
                       {status === "out_of_stock" && (
-                        <span className="rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-medium text-rose-800 border border-rose-200">
+                        <span className="rounded-[4px] border border-[#FF6B6B]/60 px-2.5 py-0.5 text-xs text-[#FF6B6B]">
                           Out of Stock
                         </span>
                       )}
                     </td>
-                    <td className="px-5 py-3.5 text-xs text-stone-500">
+                    <td className="px-5 py-3.5 font-mono text-xs text-[#A1A1AA]">
                       &le; {product.lowStockThreshold}
                     </td>
                     <td className="px-5 py-3.5">
@@ -143,7 +143,7 @@ export function AdminInventoryClient({
                             [product.id]: Math.max(0, Number(e.target.value) || 0),
                           }))
                         }
-                        className="w-24 rounded-lg border border-stone-300 px-3 py-1.5 text-sm"
+                        className="ds-input w-24 text-sm"
                       />
                     </td>
                     <td className="px-5 py-3.5 text-right">
@@ -151,7 +151,7 @@ export function AdminInventoryClient({
                         type="button"
                         disabled={savingId === product.id}
                         onClick={() => handleSaveStock(product)}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-stone-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-stone-800 disabled:opacity-50 cursor-pointer"
+                        className="btn-primary h-9 min-w-20 px-3 text-xs"
                       >
                         {savingId === product.id ? (
                           <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -168,7 +168,7 @@ export function AdminInventoryClient({
                 <tr>
                   <td
                     colSpan={6}
-                    className="px-5 py-10 text-center text-sm text-stone-500"
+                    className="px-5 py-10 text-center text-sm font-light text-[#A1A1AA]"
                   >
                     No products match this stock filter.
                   </td>

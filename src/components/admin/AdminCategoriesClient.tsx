@@ -87,21 +87,18 @@ export function AdminCategoriesClient({
   }
 
   return (
-    <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-      <form
-        onSubmit={handleCreate}
-        className="lg:col-span-4 rounded-xl border border-stone-200 bg-white p-5 space-y-4"
-      >
-        <h2 className="font-display text-base font-semibold text-stone-950">
+    <div className="grid grid-cols-1 gap-[30px] lg:grid-cols-12 lg:items-start">
+      <form onSubmit={handleCreate} className="lg:col-span-4 ds-card p-5 space-y-4">
+        <h2 className="font-display text-2xl font-black text-[#FDFDFD]">
           Add Department
         </h2>
         {error && (
-          <p className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-800">
+          <p className="rounded-[4px] border border-[#FF6B6B] px-3 py-2 text-xs text-[#FF6B6B]">
             {error}
           </p>
         )}
         <div>
-          <label className="block text-xs font-medium text-stone-700 mb-1">
+          <label className="block text-xs text-[#A1A1AA] mb-1.5">
             Category Name
           </label>
           <input
@@ -110,11 +107,11 @@ export function AdminCategoriesClient({
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Ceramics & Table"
-            className="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm"
+            className="ds-input"
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-stone-700 mb-1">
+          <label className="block text-xs text-[#A1A1AA] mb-1.5">
             Description
           </label>
           <textarea
@@ -122,11 +119,11 @@ export function AdminCategoriesClient({
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="Short editorial description..."
-            className="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm"
+            className="ds-textarea"
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-stone-700 mb-1">
+          <label className="block text-xs text-[#A1A1AA] mb-1.5">
             Display Order
           </label>
           <input
@@ -134,14 +131,10 @@ export function AdminCategoriesClient({
             min={0}
             value={displayOrder}
             onChange={(e) => setDisplayOrder(e.target.value)}
-            className="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm"
+            className="ds-input"
           />
         </div>
-        <button
-          type="submit"
-          disabled={saving}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-stone-900 px-4 py-2 text-sm font-medium text-white hover:bg-stone-800 disabled:opacity-60 cursor-pointer"
-        >
+        <button type="submit" disabled={saving} className="btn-primary w-full">
           {saving ? (
             <Loader2 className="h-4 w-4 animate-spin" />
           ) : (
@@ -151,38 +144,36 @@ export function AdminCategoriesClient({
         </button>
       </form>
 
-      <div className="lg:col-span-8 overflow-hidden rounded-xl border border-stone-200 bg-white">
+      <div className="lg:col-span-8 overflow-hidden rounded-[8px] border border-[#374151] bg-[#212121]">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-stone-200 bg-stone-50 text-xs text-stone-500">
+            <thead className="border-b border-[#374151] bg-[#1A1A1A] text-xs text-[#A1A1AA]">
               <tr>
-                <th className="px-5 py-3 font-medium">Name</th>
-                <th className="px-5 py-3 font-medium">Slug</th>
-                <th className="px-5 py-3 font-medium">Products</th>
-                <th className="px-5 py-3 font-medium">Visibility</th>
-                <th className="px-5 py-3 font-medium text-right">Actions</th>
+                <th className="px-5 py-3 font-normal">Name</th>
+                <th className="px-5 py-3 font-normal">Slug</th>
+                <th className="px-5 py-3 font-normal">Products</th>
+                <th className="px-5 py-3 font-normal">Visibility</th>
+                <th className="px-5 py-3 font-normal text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-100">
+            <tbody className="divide-y divide-[#374151]">
               {categories.map((cat) => (
-                <tr key={cat.id} className="hover:bg-stone-50/70">
-                  <td className="px-5 py-3.5 font-medium text-stone-950">
-                    {cat.name}
-                  </td>
-                  <td className="px-5 py-3.5 font-mono text-xs text-stone-500">
+                <tr key={cat.id} className="hover:bg-[#1A1A1A]">
+                  <td className="px-5 py-3.5 text-[#FDFDFD]">{cat.name}</td>
+                  <td className="px-5 py-3.5 font-mono text-xs text-[#A1A1AA]">
                     {cat.slug}
                   </td>
-                  <td className="px-5 py-3.5 text-xs text-stone-700">
+                  <td className="px-5 py-3.5 font-mono text-xs text-[#FDFDFD]">
                     {cat.productCount ?? 0}
                   </td>
                   <td className="px-5 py-3.5">
                     <button
                       type="button"
                       onClick={() => handleToggleActive(cat)}
-                      className={`rounded-full px-2.5 py-0.5 text-xs font-medium cursor-pointer ${
+                      className={`rounded-[4px] border px-2.5 py-0.5 text-xs cursor-pointer ${
                         cat.isActive
-                          ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                          : "bg-stone-100 text-stone-600 border border-stone-200"
+                          ? "border-[#9E9EFF]/60 text-[#9E9EFF]"
+                          : "border-[#374151] text-[#A1A1AA]"
                       }`}
                     >
                       {cat.isActive ? "Active" : "Hidden"}
@@ -193,7 +184,7 @@ export function AdminCategoriesClient({
                       type="button"
                       onClick={() => handleDelete(cat)}
                       aria-label={`Delete ${cat.name}`}
-                      className="rounded-md p-1.5 text-stone-500 hover:bg-rose-50 hover:text-rose-700 cursor-pointer"
+                      className="rounded-[4px] p-1.5 text-[#A1A1AA] hover:text-[#FF6B6B] cursor-pointer"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>

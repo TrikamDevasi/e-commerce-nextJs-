@@ -52,51 +52,48 @@ export function AdminProductsClient({
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="relative w-full max-w-sm">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#A1A1AA]" />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Filter by name, SKU, or department..."
-            className="w-full rounded-lg border border-stone-300 bg-white py-2 pl-9 pr-3 text-sm focus:border-stone-900 focus:outline-none"
+            className="ds-input pl-10"
           />
         </div>
 
-        <Link
-          href="/admin/products/new"
-          className="inline-flex items-center gap-2 rounded-lg bg-stone-900 px-4 py-2 text-xs font-medium text-white hover:bg-stone-800"
-        >
+        <Link href="/admin/products/new" className="btn-primary">
           <Plus className="h-4 w-4" />
           New Product
         </Link>
       </div>
 
       {error && (
-        <div className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
+        <div className="rounded-[4px] border border-[#FF6B6B] px-4 py-3 text-sm text-[#FF6B6B]">
           {error}
         </div>
       )}
 
-      <div className="overflow-hidden rounded-xl border border-stone-200 bg-white">
+      <div className="overflow-hidden rounded-[8px] border border-[#374151] bg-[#212121]">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-stone-200 bg-stone-50 text-xs text-stone-500">
+            <thead className="border-b border-[#374151] bg-[#1A1A1A] text-xs text-[#A1A1AA]">
               <tr>
-                <th className="px-5 py-3 font-medium">Product</th>
-                <th className="px-5 py-3 font-medium">SKU</th>
-                <th className="px-5 py-3 font-medium">Category</th>
-                <th className="px-5 py-3 font-medium">Price</th>
-                <th className="px-5 py-3 font-medium">Stock</th>
-                <th className="px-5 py-3 font-medium">Status</th>
-                <th className="px-5 py-3 font-medium text-right">Actions</th>
+                <th className="px-5 py-3 font-normal">Product</th>
+                <th className="px-5 py-3 font-normal">SKU</th>
+                <th className="px-5 py-3 font-normal">Category</th>
+                <th className="px-5 py-3 font-normal">Price</th>
+                <th className="px-5 py-3 font-normal">Stock</th>
+                <th className="px-5 py-3 font-normal">Status</th>
+                <th className="px-5 py-3 font-normal text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-100">
+            <tbody className="divide-y divide-[#374151]">
               {filtered.map((product) => (
-                <tr key={product.id} className="hover:bg-stone-50/70">
+                <tr key={product.id} className="hover:bg-[#1A1A1A]">
                   <td className="px-5 py-3.5">
                     <div className="flex items-center gap-3">
-                      <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-md border border-stone-200 bg-stone-50">
+                      <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-[4px] border border-[#374151] bg-[#1A1A1A]">
                         <Image
                           src={product.images[0] ?? "/images/products/table-lamp.svg"}
                           alt={product.name}
@@ -105,29 +102,27 @@ export function AdminProductsClient({
                           className="object-cover"
                         />
                       </div>
-                      <span className="font-medium text-stone-950">
-                        {product.name}
-                      </span>
+                      <span className="text-[#FDFDFD]">{product.name}</span>
                     </div>
                   </td>
-                  <td className="px-5 py-3.5 font-mono text-xs text-stone-500">
+                  <td className="px-5 py-3.5 font-mono text-xs text-[#A1A1AA]">
                     {product.sku}
                   </td>
-                  <td className="px-5 py-3.5 text-xs text-stone-600">
+                  <td className="px-5 py-3.5 text-xs text-[#A1A1AA]">
                     {product.categoryName}
                   </td>
-                  <td className="px-5 py-3.5 font-medium text-stone-950">
+                  <td className="px-5 py-3.5 font-mono text-xs text-[#FDFDFD]">
                     {formatCurrency(product.price)}
                   </td>
-                  <td className="px-5 py-3.5 text-xs font-medium text-stone-700">
+                  <td className="px-5 py-3.5 font-mono text-xs text-[#FDFDFD]">
                     {product.stock}
                   </td>
                   <td className="px-5 py-3.5">
                     <span
-                      className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                      className={`inline-flex rounded-[4px] border px-2.5 py-0.5 text-xs ${
                         product.isActive
-                          ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                          : "bg-stone-100 text-stone-600 border border-stone-200"
+                          ? "border-[#9E9EFF]/60 text-[#9E9EFF]"
+                          : "border-[#374151] text-[#A1A1AA]"
                       }`}
                     >
                       {product.isActive ? "Active" : "Draft"}
@@ -138,7 +133,7 @@ export function AdminProductsClient({
                       <Link
                         href={`/admin/products/${product.id}/edit`}
                         aria-label={`Edit ${product.name}`}
-                        className="rounded-md p-1.5 text-stone-600 hover:bg-stone-100 hover:text-stone-950"
+                        className="rounded-[4px] p-1.5 text-[#A1A1AA] hover:text-[#FDFDFD]"
                       >
                         <Edit className="h-4 w-4" />
                       </Link>
@@ -147,7 +142,7 @@ export function AdminProductsClient({
                         disabled={busyId === product.id}
                         onClick={() => handleDelete(product.id, product.name)}
                         aria-label={`Delete ${product.name}`}
-                        className="rounded-md p-1.5 text-stone-500 hover:bg-rose-50 hover:text-rose-700 cursor-pointer disabled:opacity-40"
+                        className="rounded-[4px] p-1.5 text-[#A1A1AA] hover:text-[#FF6B6B] cursor-pointer disabled:opacity-40"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -159,7 +154,7 @@ export function AdminProductsClient({
                 <tr>
                   <td
                     colSpan={7}
-                    className="px-5 py-10 text-center text-sm text-stone-500"
+                    className="px-5 py-10 text-center text-sm font-light text-[#A1A1AA]"
                   >
                     No products match your filter.
                   </td>

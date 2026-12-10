@@ -19,22 +19,19 @@ export default async function AdminLayout({
 
   if (user.role !== "admin") {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#fafaf9] px-4">
-        <div className="max-w-md rounded-2xl border border-stone-200 bg-white p-8 text-center space-y-4">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-rose-50 text-rose-700">
-            <ShieldAlert className="h-6 w-6" />
+      <div className="flex min-h-screen items-center justify-center bg-[#212121] px-4 text-[#FDFDFD]">
+        <div className="max-w-md ds-card p-8 text-center space-y-4">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-[4px] border border-[#FF6B6B]/60 text-[#FF6B6B]">
+            <ShieldAlert className="h-5 w-5" />
           </div>
-          <h1 className="font-display text-2xl font-semibold text-stone-950">
+          <h1 className="font-display text-4xl font-black text-[#FDFDFD]">
             Admin access required
           </h1>
-          <p className="text-sm text-stone-600">
+          <p className="text-sm font-light text-[#A1A1AA]">
             Your account ({user.email}) is signed in as a customer and does not
             have administrator privileges.
           </p>
-          <Link
-            href="/"
-            className="inline-flex rounded-lg bg-stone-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-stone-800"
-          >
+          <Link href="/" className="btn-primary">
             Return to Storefront
           </Link>
         </div>
@@ -43,7 +40,7 @@ export default async function AdminLayout({
   }
 
   return (
-    <div className="min-h-screen flex flex-col lg:flex-row bg-[#fafaf9]">
+    <div className="min-h-screen flex flex-col lg:flex-row bg-[#212121] text-[#FDFDFD]">
       <AdminSidebar adminName={user.name} adminEmail={user.email} />
       <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8">{children}</main>
     </div>

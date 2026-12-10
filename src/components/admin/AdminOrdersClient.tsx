@@ -83,13 +83,13 @@ export function AdminOrdersClient({
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="relative w-full max-w-sm">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#A1A1AA]" />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search order # or customer..."
-            className="w-full rounded-lg border border-stone-300 bg-white py-2 pl-9 pr-3 text-sm"
+            className="ds-input pl-10"
           />
         </div>
 
@@ -100,10 +100,10 @@ export function AdminOrdersClient({
                 key={st}
                 type="button"
                 onClick={() => setStatusFilter(st)}
-                className={`rounded-full px-3 py-1.5 text-xs font-medium capitalize cursor-pointer ${
+                className={`rounded-[4px] border px-3 py-1.5 text-xs capitalize cursor-pointer transition-colors ${
                   statusFilter === st
-                    ? "bg-stone-900 text-white"
-                    : "border border-stone-200 bg-white text-stone-700 hover:bg-stone-50"
+                    ? "border-[#FDFDFD] bg-[#FDFDFD] text-[#212121]"
+                    : "border-[#374151] bg-transparent text-[#A1A1AA] hover:border-[#FDFDFD] hover:text-[#FDFDFD]"
                 }`}
               >
                 {st}
@@ -114,35 +114,35 @@ export function AdminOrdersClient({
       </div>
 
       {error && (
-        <div className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
+        <div className="rounded-[4px] border border-[#FF6B6B] px-4 py-3 text-sm text-[#FF6B6B]">
           {error}
         </div>
       )}
 
-      <div className="overflow-hidden rounded-xl border border-stone-200 bg-white">
+      <div className="overflow-hidden rounded-[8px] border border-[#374151] bg-[#212121]">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-stone-200 bg-stone-50 text-xs text-stone-500">
+            <thead className="border-b border-[#374151] bg-[#1A1A1A] text-xs text-[#A1A1AA]">
               <tr>
-                <th className="px-5 py-3 font-medium">Order</th>
-                <th className="px-5 py-3 font-medium">Customer</th>
-                <th className="px-5 py-3 font-medium">Items</th>
-                <th className="px-5 py-3 font-medium">Total</th>
-                <th className="px-5 py-3 font-medium">Fulfillment</th>
-                <th className="px-5 py-3 font-medium">Payment</th>
+                <th className="px-5 py-3 font-normal">Order</th>
+                <th className="px-5 py-3 font-normal">Customer</th>
+                <th className="px-5 py-3 font-normal">Items</th>
+                <th className="px-5 py-3 font-normal">Total</th>
+                <th className="px-5 py-3 font-normal">Fulfillment</th>
+                <th className="px-5 py-3 font-normal">Payment</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-100">
+            <tbody className="divide-y divide-[#374151]">
               {filtered.map((order) => (
-                <tr key={order.id} className="hover:bg-stone-50/70">
+                <tr key={order.id} className="hover:bg-[#1A1A1A]">
                   <td className="px-5 py-3.5">
                     <Link
                       href={`/orders/${order.id}`}
-                      className="font-mono text-xs font-semibold text-stone-950 hover:text-amber-800"
+                      className="font-mono text-xs text-[#FDFDFD] hover:text-[#9E9EFF]"
                     >
                       {order.orderNumber}
                     </Link>
-                    <p className="text-[11px] text-stone-400">
+                    <p className="text-xs text-[#A1A1AA]">
                       {new Date(order.createdAt).toLocaleDateString("en-US", {
                         month: "short",
                         day: "numeric",
@@ -151,15 +151,15 @@ export function AdminOrdersClient({
                     </p>
                   </td>
                   <td className="px-5 py-3.5">
-                    <p className="text-sm font-medium text-stone-900">
+                    <p className="text-sm text-[#FDFDFD]">
                       {order.customerName}
                     </p>
-                    <p className="text-xs text-stone-500">{order.customerEmail}</p>
+                    <p className="text-xs text-[#A1A1AA]">{order.customerEmail}</p>
                   </td>
-                  <td className="px-5 py-3.5 text-xs text-stone-700">
+                  <td className="px-5 py-3.5 font-mono text-xs text-[#FDFDFD]">
                     {order.itemCount}
                   </td>
-                  <td className="px-5 py-3.5 font-medium text-stone-950">
+                  <td className="px-5 py-3.5 font-mono text-xs text-[#FDFDFD]">
                     {formatCurrency(order.total)}
                   </td>
                   <td className="px-5 py-3.5">
@@ -174,7 +174,7 @@ export function AdminOrdersClient({
                             status: e.target.value as OrderStatus,
                           })
                         }
-                        className="rounded-md border border-stone-300 bg-white px-2 py-1 text-xs cursor-pointer"
+                        className="rounded-[4px] border border-[#374151] bg-[#212121] px-2 py-1 text-xs text-[#FDFDFD] cursor-pointer"
                       >
                         <option value="pending">pending</option>
                         <option value="processing">processing</option>
@@ -196,7 +196,7 @@ export function AdminOrdersClient({
                             paymentStatus: e.target.value as PaymentStatus,
                           })
                         }
-                        className="rounded-md border border-stone-300 bg-white px-2 py-1 text-xs cursor-pointer"
+                        className="rounded-[4px] border border-[#374151] bg-[#212121] px-2 py-1 text-xs text-[#FDFDFD] cursor-pointer"
                       >
                         <option value="pending">pending</option>
                         <option value="paid">paid</option>
@@ -210,7 +210,7 @@ export function AdminOrdersClient({
                 <tr>
                   <td
                     colSpan={6}
-                    className="px-5 py-10 text-center text-sm text-stone-500"
+                    className="px-5 py-10 text-center text-sm font-light text-[#A1A1AA]"
                   >
                     No orders match your filter.
                   </td>
