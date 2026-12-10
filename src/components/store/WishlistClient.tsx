@@ -56,11 +56,11 @@ export function WishlistClient({
 
   if (!hydrated || isLoadingGuest) {
     return (
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-[30px] sm:grid-cols-2 lg:grid-cols-4">
         {[1, 2, 3, 4].map((item) => (
           <div
             key={item}
-            className="h-80 rounded-xl border border-stone-200 bg-white animate-pulse"
+            className="h-80 rounded-[8px] border border-[#374151] bg-[#212121]"
           />
         ))}
       </div>
@@ -69,20 +69,17 @@ export function WishlistClient({
 
   if (products.length === 0) {
     return (
-      <div className="rounded-2xl border border-stone-200 bg-white px-6 py-16 text-center">
-        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-stone-100 text-stone-500">
-          <Heart className="h-6 w-6" />
+      <div className="ds-card px-6 py-16 text-center">
+        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-[4px] border border-[#374151] text-[#A1A1AA]">
+          <Heart className="h-5 w-5" />
         </div>
-        <h2 className="font-display text-xl font-medium text-stone-950">
+        <h2 className="font-display text-3xl font-black text-[#FDFDFD]">
           No saved objects yet
         </h2>
-        <p className="mx-auto mt-1.5 max-w-sm text-sm text-stone-500">
-          Tap the heart icon on any product card to save pieces for later.
+        <p className="mx-auto mt-2 max-w-sm text-sm font-light text-[#A1A1AA]">
+          Use the heart icon on any product card to save pieces for later.
         </p>
-        <Link
-          href="/products"
-          className="mt-6 inline-flex rounded-lg bg-stone-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-stone-800 transition-colors"
-        >
+        <Link href="/products" className="btn-primary mt-6">
           Browse Catalog
         </Link>
       </div>
@@ -90,7 +87,7 @@ export function WishlistClient({
   }
 
   return (
-    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid grid-cols-1 gap-[30px] sm:grid-cols-2 lg:grid-cols-4">
       {products.map((product) => (
         <ProductCard key={product.id} product={product} />
       ))}

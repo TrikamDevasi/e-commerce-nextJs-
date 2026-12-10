@@ -30,15 +30,12 @@ export default async function WishlistPage() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 space-y-8">
-      <div className="space-y-1.5">
-        <p className="text-xs font-semibold uppercase tracking-widest text-amber-800">
-          Saved Items
-        </p>
-        <h1 className="font-display text-3xl font-semibold tracking-tight text-stone-950">
-          Your Wishlist
+    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-8 space-y-[30px]">
+      <div className="space-y-2 border-b border-[#374151] pb-5">
+        <h1 className="font-display text-[48px] sm:text-[64px] font-black leading-[0.95] text-[#FDFDFD]">
+          Saved Wishlist
         </h1>
-        <p className="text-sm text-stone-600">
+        <p className="text-sm font-light text-[#A1A1AA]">
           {user
             ? "Synced with your customer account across sessions."
             : "Saved locally in your browser. Sign in to sync across devices."}

@@ -1,23 +1,23 @@
 import type { OrderStatus, PaymentStatus } from "@/models/Order";
 
 const ORDER_STATUS_STYLES: Record<OrderStatus, string> = {
-  pending: "bg-amber-50 text-amber-800 border-amber-200",
-  processing: "bg-sky-50 text-sky-800 border-sky-200",
-  shipped: "bg-indigo-50 text-indigo-800 border-indigo-200",
-  delivered: "bg-emerald-50 text-emerald-800 border-emerald-200",
-  cancelled: "bg-rose-50 text-rose-800 border-rose-200",
+  pending: "border-[#374151] text-[#A1A1AA]",
+  processing: "border-[#9E9EFF]/60 text-[#9E9EFF]",
+  shipped: "border-[#9E9EFF] text-[#9E9EFF]",
+  delivered: "border-[#FDFDFD]/60 text-[#FDFDFD]",
+  cancelled: "border-[#FF6B6B]/60 text-[#FF6B6B]",
 };
 
 const PAYMENT_STATUS_STYLES: Record<PaymentStatus, string> = {
-  pending: "bg-stone-100 text-stone-700 border-stone-200",
-  paid: "bg-emerald-50 text-emerald-800 border-emerald-200",
-  refunded: "bg-amber-50 text-amber-800 border-amber-200",
+  pending: "border-[#374151] text-[#A1A1AA]",
+  paid: "border-[#FDFDFD]/60 text-[#FDFDFD]",
+  refunded: "border-[#FF6B6B]/60 text-[#FF6B6B]",
 };
 
 export function OrderStatusBadge({ status }: { status: OrderStatus }) {
   return (
     <span
-      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium capitalize ${
+      className={`inline-flex items-center rounded-[4px] border bg-[#212121] px-2.5 py-0.5 text-xs font-normal capitalize ${
         ORDER_STATUS_STYLES[status] ?? ORDER_STATUS_STYLES.pending
       }`}
     >
@@ -29,7 +29,7 @@ export function OrderStatusBadge({ status }: { status: OrderStatus }) {
 export function PaymentStatusBadge({ status }: { status: PaymentStatus }) {
   return (
     <span
-      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium capitalize ${
+      className={`inline-flex items-center rounded-[4px] border bg-[#212121] px-2.5 py-0.5 text-xs font-normal capitalize ${
         PAYMENT_STATUS_STYLES[status] ?? PAYMENT_STATUS_STYLES.pending
       }`}
     >

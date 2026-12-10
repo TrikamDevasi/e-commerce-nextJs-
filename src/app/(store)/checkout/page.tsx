@@ -12,12 +12,9 @@ export default async function CheckoutPage() {
   const user = await getCurrentUser();
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 space-y-8">
-      <div>
-        <p className="text-xs font-semibold uppercase tracking-widest text-amber-800">
-          Secure Checkout
-        </p>
-        <h1 className="mt-1 font-display text-3xl font-semibold tracking-tight text-stone-950">
+    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-8 space-y-[30px]">
+      <div className="border-b border-[#374151] pb-5">
+        <h1 className="font-display text-[48px] sm:text-[64px] font-black leading-[0.95] text-[#FDFDFD]">
           Complete Your Order
         </h1>
       </div>

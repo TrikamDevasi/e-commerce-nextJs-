@@ -20,28 +20,23 @@ export default function CartPage() {
 
   if (!hydrated) {
     return (
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-        <div className="h-64 rounded-xl border border-stone-200 bg-white animate-pulse" />
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-8">
+        <div className="h-64 rounded-[8px] border border-[#374151] bg-[#212121]" />
       </div>
     );
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 space-y-8">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-amber-800">
-            Bag
-          </p>
-          <h1 className="mt-1 font-display text-3xl font-semibold tracking-tight text-stone-950">
-            Shopping Cart
-          </h1>
-        </div>
+    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-8 space-y-[30px]">
+      <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[#374151] pb-5">
+        <h1 className="font-display text-[48px] sm:text-[64px] font-black leading-[0.95] text-[#FDFDFD]">
+          Shopping Cart
+        </h1>
         {items.length > 0 && (
           <button
             type="button"
             onClick={clearCart}
-            className="text-xs font-medium text-stone-500 hover:text-rose-700 cursor-pointer"
+            className="btn-tertiary text-xs text-[#A1A1AA] hover:text-[#FF6B6B]"
           >
             Clear cart
           </button>
@@ -49,53 +44,50 @@ export default function CartPage() {
       </div>
 
       {items.length === 0 ? (
-        <div className="rounded-2xl border border-stone-200 bg-white px-6 py-16 text-center">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-stone-100 text-stone-500">
-            <ShoppingBag className="h-6 w-6" />
+        <div className="ds-card px-6 py-16 text-center">
+          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-[4px] border border-[#374151] text-[#A1A1AA]">
+            <ShoppingBag className="h-5 w-5" />
           </div>
-          <h2 className="font-display text-xl font-medium text-stone-950">
+          <h2 className="font-display text-3xl font-black text-[#FDFDFD]">
             Your shopping cart is empty
           </h2>
-          <p className="mx-auto mt-1.5 max-w-sm text-sm text-stone-500">
-            Browse our catalog to add deskware, coffee tools, and home lighting
-            to your bag.
+          <p className="mx-auto mt-2 max-w-sm text-sm font-light text-[#A1A1AA]">
+            Explore the catalog to add workspace objects, lighting, and kitchen
+            staples.
           </p>
-          <Link
-            href="/products"
-            className="mt-6 inline-flex items-center gap-2 rounded-lg bg-stone-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-stone-800 transition-colors"
-          >
+          <Link href="/products" className="btn-primary mt-6">
             Explore Catalog
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+        <div className="grid grid-cols-1 gap-[30px] lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-8 space-y-4">
-            <div className="rounded-xl border border-stone-200 bg-white px-5 py-3 text-xs text-stone-600">
+            <div className="rounded-[8px] border border-[#374151] bg-[#1A1A1A] px-4 py-3 text-xs text-[#A1A1AA]">
               {freeShippingRemaining > 0 ? (
                 <span>
                   Add{" "}
-                  <strong className="text-stone-950">
+                  <strong className="font-medium text-[#FDFDFD]">
                     {formatCurrency(freeShippingRemaining)}
                   </strong>{" "}
                   more to qualify for free standard shipping.
                 </span>
               ) : (
-                <span className="font-medium text-emerald-700">
+                <span className="font-medium text-[#9E9EFF]">
                   Complimentary standard shipping unlocked.
                 </span>
               )}
             </div>
 
-            <ul className="divide-y divide-stone-200 rounded-xl border border-stone-200 bg-white">
+            <ul className="divide-y divide-[#374151] rounded-[8px] border border-[#374151] bg-[#212121]">
               {items.map((item) => (
                 <li
                   key={item.productId}
-                  className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center"
+                  className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center"
                 >
                   <Link
                     href={`/products/${item.slug}`}
-                    className="relative h-24 w-24 shrink-0 overflow-hidden rounded-lg border border-stone-200 bg-stone-50"
+                    className="relative h-24 w-24 shrink-0 overflow-hidden rounded-[4px] border border-[#374151] bg-[#1A1A1A]"
                   >
                     <Image
                       src={item.image}
@@ -109,31 +101,31 @@ export default function CartPage() {
                   <div className="flex-1 min-w-0 space-y-1">
                     <Link
                       href={`/products/${item.slug}`}
-                      className="font-display text-base font-medium text-stone-950 hover:text-amber-800"
+                      className="text-base font-normal text-[#FDFDFD] hover:text-[#9E9EFF]"
                     >
                       {item.name}
                     </Link>
-                    <p className="font-mono text-xs text-stone-400">
+                    <p className="font-mono text-xs text-[#A1A1AA]">
                       SKU: {item.sku}
                     </p>
-                    <p className="text-sm font-medium text-stone-700">
+                    <p className="font-mono text-sm text-[#A1A1AA]">
                       {formatCurrency(item.price)} each
                     </p>
                   </div>
 
                   <div className="flex items-center justify-between gap-4 sm:justify-end">
-                    <div className="inline-flex items-center rounded-lg border border-stone-300 bg-stone-50">
+                    <div className="inline-flex h-10 items-center rounded-[4px] border border-[#374151] bg-[#212121]">
                       <button
                         type="button"
                         onClick={() =>
                           updateQuantity(item.productId, item.quantity - 1)
                         }
                         aria-label={`Decrease quantity of ${item.name}`}
-                        className="p-2 text-stone-700 hover:text-stone-950 cursor-pointer"
+                        className="p-2.5 text-[#A1A1AA] hover:text-[#FDFDFD] cursor-pointer"
                       >
                         <Minus className="h-3.5 w-3.5" />
                       </button>
-                      <span className="min-w-8 text-center text-sm font-semibold text-stone-950">
+                      <span className="min-w-8 text-center font-mono text-sm text-[#FDFDFD]">
                         {item.quantity}
                       </span>
                       <button
@@ -143,13 +135,13 @@ export default function CartPage() {
                         }
                         disabled={item.quantity >= item.stock}
                         aria-label={`Increase quantity of ${item.name}`}
-                        className="p-2 text-stone-700 hover:text-stone-950 disabled:opacity-40 cursor-pointer"
+                        className="p-2.5 text-[#A1A1AA] hover:text-[#FDFDFD] disabled:opacity-40 cursor-pointer"
                       >
                         <Plus className="h-3.5 w-3.5" />
                       </button>
                     </div>
 
-                    <div className="w-24 text-right font-display text-base font-semibold text-stone-950">
+                    <div className="w-24 text-right font-mono text-base font-medium text-[#FDFDFD]">
                       {formatCurrency(item.price * item.quantity)}
                     </div>
 
@@ -157,7 +149,7 @@ export default function CartPage() {
                       type="button"
                       onClick={() => removeItem(item.productId)}
                       aria-label={`Remove ${item.name}`}
-                      className="rounded-lg p-2 text-stone-400 hover:bg-stone-100 hover:text-rose-700 cursor-pointer"
+                      className="p-2 text-[#A1A1AA] hover:text-[#FF6B6B] cursor-pointer"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -167,50 +159,47 @@ export default function CartPage() {
             </ul>
           </div>
 
-          <aside className="lg:col-span-4 rounded-xl border border-stone-200 bg-white p-6 space-y-5">
-            <h2 className="font-display text-lg font-semibold text-stone-950">
+          <aside className="lg:col-span-4 ds-card space-y-5">
+            <h2 className="font-display text-2xl font-black text-[#FDFDFD]">
               Order Summary
             </h2>
 
             <dl className="space-y-3 text-sm">
-              <div className="flex justify-between text-stone-600">
+              <div className="flex justify-between text-[#A1A1AA]">
                 <dt>Subtotal</dt>
-                <dd className="font-medium text-stone-950">
+                <dd className="font-mono text-[#FDFDFD]">
                   {formatCurrency(totals.subtotal)}
                 </dd>
               </div>
-              <div className="flex justify-between text-stone-600">
+              <div className="flex justify-between text-[#A1A1AA]">
                 <dt>Shipping</dt>
-                <dd className="font-medium text-stone-950">
+                <dd className="font-mono text-[#FDFDFD]">
                   {totals.shippingFee === 0
                     ? "Complimentary"
                     : formatCurrency(totals.shippingFee)}
                 </dd>
               </div>
-              <div className="flex justify-between text-stone-600">
+              <div className="flex justify-between text-[#A1A1AA]">
                 <dt>Estimated Tax (8%)</dt>
-                <dd className="font-medium text-stone-950">
+                <dd className="font-mono text-[#FDFDFD]">
                   {formatCurrency(totals.tax)}
                 </dd>
               </div>
-              <div className="flex justify-between border-t border-stone-200 pt-3 text-base font-semibold text-stone-950">
+              <div className="flex justify-between border-t border-[#374151] pt-3 text-base font-medium text-[#FDFDFD]">
                 <dt>Total</dt>
-                <dd className="font-display text-lg">
+                <dd className="font-display text-2xl font-black">
                   {formatCurrency(totals.total)}
                 </dd>
               </div>
             </dl>
 
-            <Link
-              href="/checkout"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-stone-900 px-5 py-3 text-sm font-medium text-white hover:bg-stone-800 transition-colors"
-            >
+            <Link href="/checkout" className="btn-primary w-full">
               Proceed to Checkout
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/products"
-              className="block text-center text-xs font-medium text-stone-600 hover:text-stone-950"
+              className="btn-tertiary w-full justify-center text-xs text-[#A1A1AA]"
             >
               Continue shopping
             </Link>

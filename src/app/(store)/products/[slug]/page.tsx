@@ -55,29 +55,27 @@ export default async function ProductDetailPage({
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-12">
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-8 space-y-[50px]">
       <nav
         aria-label="Breadcrumb"
-        className="flex flex-wrap items-center gap-1.5 text-xs text-stone-500"
+        className="flex flex-wrap items-center gap-1.5 text-xs text-[#A1A1AA]"
       >
-        <Link href="/" className="hover:text-stone-900">
+        <Link href="/" className="hover:text-[#FDFDFD]">
           Home
         </Link>
         <ChevronRight className="h-3.5 w-3.5" />
-        <Link href="/products" className="hover:text-stone-900">
+        <Link href="/products" className="hover:text-[#FDFDFD]">
           Catalog
         </Link>
         <ChevronRight className="h-3.5 w-3.5" />
         <Link
           href={`/categories/${product.categorySlug}`}
-          className="hover:text-stone-900"
+          className="hover:text-[#FDFDFD]"
         >
           {product.categoryName}
         </Link>
         <ChevronRight className="h-3.5 w-3.5" />
-        <span className="font-medium text-stone-900 truncate max-w-xs">
-          {product.name}
-        </span>
+        <span className="text-[#FDFDFD] truncate max-w-xs">{product.name}</span>
       </nav>
 
       <ProductDetailClient
@@ -87,24 +85,19 @@ export default async function ProductDetailPage({
       />
 
       {related.length > 0 && (
-        <section className="border-t border-stone-200 pt-12 space-y-6">
-          <div className="flex items-end justify-between">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-amber-800">
-                More from {product.categoryName}
-              </p>
-              <h2 className="mt-1 font-display text-2xl font-semibold text-stone-950">
-                Related Objects
-              </h2>
-            </div>
+        <section className="border-t border-[#374151] pt-[50px] space-y-[30px]">
+          <div className="flex items-baseline justify-between gap-4">
+            <h2 className="font-display text-[32px] font-black text-[#FDFDFD]">
+              Related Objects
+            </h2>
             <Link
               href={`/categories/${product.categorySlug}`}
-              className="text-sm font-medium text-stone-700 hover:text-stone-950"
+              className="btn-tertiary text-sm"
             >
               View department
             </Link>
           </div>
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-[30px] sm:grid-cols-2 lg:grid-cols-4">
             {related.map((item) => (
               <ProductCard key={item.id} product={item} />
             ))}

@@ -3,57 +3,44 @@ import { BrandMark } from "@/components/BrandMark";
 
 export function Footer() {
   return (
-    <footer className="mt-auto border-t border-stone-200 bg-stone-950 text-stone-300">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
+    <footer className="mt-auto border-t border-[#374151] bg-[#212121] text-[#FDFDFD]">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-8 lg:py-[72px]">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-4">
           <div className="md:col-span-2 space-y-4">
-            <BrandMark invert />
-            <p className="max-w-md text-sm leading-relaxed text-stone-400">
-              Thoughtful everyday objects for workspace, kitchen, lighting, and
-              carry. Built with durable natural materials and transparent stock
-              availability.
+            <BrandMark />
+            <p className="max-w-md text-[14.688px] font-light leading-relaxed text-[#A1A1AA]">
+              Editorial everyday objects for workspace, kitchen, lighting, and
+              carry. Real inventory, direct materials, zero ornament.
             </p>
           </div>
 
           <div>
-            <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-stone-100">
+            <h3 className="text-xs font-medium uppercase tracking-[0.08em] text-[#A1A1AA]">
               Shop
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-4 space-y-2.5 text-[14.688px] font-normal">
               <li>
-                <Link href="/products" className="hover:text-white transition-colors">
+                <Link href="/products" className="btn-tertiary">
                   All Products
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/categories/workspace"
-                  className="hover:text-white transition-colors"
-                >
+                <Link href="/categories/workspace" className="btn-tertiary">
                   Workspace
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/categories/kitchen-dining"
-                  className="hover:text-white transition-colors"
-                >
+                <Link href="/categories/kitchen-dining" className="btn-tertiary">
                   Kitchen &amp; Dining
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/categories/lighting-living"
-                  className="hover:text-white transition-colors"
-                >
+                <Link href="/categories/lighting-living" className="btn-tertiary">
                   Lighting &amp; Living
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/categories/everyday-carry"
-                  className="hover:text-white transition-colors"
-                >
+                <Link href="/categories/everyday-carry" className="btn-tertiary">
                   Everyday Carry
                 </Link>
               </li>
@@ -61,33 +48,27 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-stone-100">
+            <h3 className="text-xs font-medium uppercase tracking-[0.08em] text-[#A1A1AA]">
               Account
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-4 space-y-2.5 text-[14.688px] font-normal">
               <li>
-                <Link href="/cart" className="hover:text-white transition-colors">
+                <Link href="/cart" className="btn-tertiary">
                   Shopping Cart
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/wishlist"
-                  className="hover:text-white transition-colors"
-                >
+                <Link href="/wishlist" className="btn-tertiary">
                   Saved Wishlist
                 </Link>
               </li>
               <li>
-                <Link href="/orders" className="hover:text-white transition-colors">
+                <Link href="/orders" className="btn-tertiary">
                   Order History
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/profile"
-                  className="hover:text-white transition-colors"
-                >
+                <Link href="/profile" className="btn-tertiary">
                   Customer Profile
                 </Link>
               </li>
@@ -95,9 +76,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-stone-800 pt-6 text-xs text-stone-500 sm:flex-row sm:items-center">
-          <p>&copy; {new Date().getFullYear()} Kanso Market. Original storefront build.</p>
-          <p>Next.js App Router • TypeScript • Tailwind CSS • MongoDB</p>
+        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-[#374151] pt-6 text-xs text-[#A1A1AA] sm:flex-row sm:items-center">
+          <p>&copy; {new Date().getFullYear()} Kanso Market.</p>
+          <p>Complimentary shipping on orders over $150</p>
         </div>
       </div>
     </footer>

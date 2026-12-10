@@ -67,21 +67,18 @@ export function ProfileForm({ user }: { user: SafeUser }) {
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="rounded-xl border border-stone-200 bg-white p-6 sm:p-8 space-y-6"
-    >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-4">
+    <form onSubmit={handleSubmit} className="ds-card p-6 sm:p-8 space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#374151] pb-4">
         <div>
-          <h2 className="font-display text-lg font-semibold text-stone-950">
+          <h2 className="font-display text-2xl font-black text-[#FDFDFD]">
             Personal &amp; Shipping Information
           </h2>
-          <p className="text-xs text-stone-500">
-            Signed in as {user.email} ({user.role})
+          <p className="text-xs font-mono text-[#A1A1AA]">
+            {user.email} ({user.role})
           </p>
         </div>
         {saved && (
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700 border border-emerald-200">
+          <span className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#9E9EFF] px-3 py-1 text-xs text-[#9E9EFF]">
             <CheckCircle2 className="h-3.5 w-3.5" />
             Changes saved
           </span>
@@ -89,7 +86,7 @@ export function ProfileForm({ user }: { user: SafeUser }) {
       </div>
 
       {error && (
-        <div className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
+        <div className="rounded-[4px] border border-[#FF6B6B] px-4 py-3 text-sm text-[#FF6B6B]">
           {error}
         </div>
       )}
@@ -98,7 +95,7 @@ export function ProfileForm({ user }: { user: SafeUser }) {
         <div>
           <label
             htmlFor="profile-name"
-            className="block text-xs font-medium text-stone-700 mb-1.5"
+            className="block text-xs text-[#A1A1AA] mb-1.5"
           >
             Full Name
           </label>
@@ -109,14 +106,14 @@ export function ProfileForm({ user }: { user: SafeUser }) {
             minLength={2}
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full rounded-lg border border-stone-300 px-3.5 py-2.5 text-sm focus:border-stone-900 focus:outline-none"
+            className="ds-input"
           />
         </div>
 
         <div>
           <label
             htmlFor="profile-phone"
-            className="block text-xs font-medium text-stone-700 mb-1.5"
+            className="block text-xs text-[#A1A1AA] mb-1.5"
           >
             Phone Number
           </label>
@@ -126,12 +123,12 @@ export function ProfileForm({ user }: { user: SafeUser }) {
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="+1 (555) 010-2400"
-            className="w-full rounded-lg border border-stone-300 px-3.5 py-2.5 text-sm focus:border-stone-900 focus:outline-none"
+            className="ds-input"
           />
         </div>
 
         <div className="sm:col-span-2 pt-2">
-          <h3 className="font-display text-sm font-semibold text-stone-900">
+          <h3 className="text-sm font-medium text-[#FDFDFD]">
             Default Shipping Address
           </h3>
         </div>
@@ -139,7 +136,7 @@ export function ProfileForm({ user }: { user: SafeUser }) {
         <div className="sm:col-span-2">
           <label
             htmlFor="profile-street"
-            className="block text-xs font-medium text-stone-700 mb-1.5"
+            className="block text-xs text-[#A1A1AA] mb-1.5"
           >
             Street Address
           </label>
@@ -149,14 +146,14 @@ export function ProfileForm({ user }: { user: SafeUser }) {
             value={street}
             onChange={(e) => setStreet(e.target.value)}
             placeholder="Street and apartment"
-            className="w-full rounded-lg border border-stone-300 px-3.5 py-2.5 text-sm focus:border-stone-900 focus:outline-none"
+            className="ds-input"
           />
         </div>
 
         <div>
           <label
             htmlFor="profile-city"
-            className="block text-xs font-medium text-stone-700 mb-1.5"
+            className="block text-xs text-[#A1A1AA] mb-1.5"
           >
             City
           </label>
@@ -165,14 +162,14 @@ export function ProfileForm({ user }: { user: SafeUser }) {
             type="text"
             value={city}
             onChange={(e) => setCity(e.target.value)}
-            className="w-full rounded-lg border border-stone-300 px-3.5 py-2.5 text-sm focus:border-stone-900 focus:outline-none"
+            className="ds-input"
           />
         </div>
 
         <div>
           <label
             htmlFor="profile-state"
-            className="block text-xs font-medium text-stone-700 mb-1.5"
+            className="block text-xs text-[#A1A1AA] mb-1.5"
           >
             State / Region
           </label>
@@ -181,14 +178,14 @@ export function ProfileForm({ user }: { user: SafeUser }) {
             type="text"
             value={state}
             onChange={(e) => setState(e.target.value)}
-            className="w-full rounded-lg border border-stone-300 px-3.5 py-2.5 text-sm focus:border-stone-900 focus:outline-none"
+            className="ds-input"
           />
         </div>
 
         <div>
           <label
             htmlFor="profile-postal"
-            className="block text-xs font-medium text-stone-700 mb-1.5"
+            className="block text-xs text-[#A1A1AA] mb-1.5"
           >
             Postal Code
           </label>
@@ -197,14 +194,14 @@ export function ProfileForm({ user }: { user: SafeUser }) {
             type="text"
             value={postalCode}
             onChange={(e) => setPostalCode(e.target.value)}
-            className="w-full rounded-lg border border-stone-300 px-3.5 py-2.5 text-sm focus:border-stone-900 focus:outline-none"
+            className="ds-input"
           />
         </div>
 
         <div>
           <label
             htmlFor="profile-country"
-            className="block text-xs font-medium text-stone-700 mb-1.5"
+            className="block text-xs text-[#A1A1AA] mb-1.5"
           >
             Country
           </label>
@@ -213,16 +210,12 @@ export function ProfileForm({ user }: { user: SafeUser }) {
             type="text"
             value={country}
             onChange={(e) => setCountry(e.target.value)}
-            className="w-full rounded-lg border border-stone-300 px-3.5 py-2.5 text-sm focus:border-stone-900 focus:outline-none"
+            className="ds-input"
           />
         </div>
       </div>
 
-      <button
-        type="submit"
-        disabled={saving}
-        className="inline-flex items-center gap-2 rounded-lg bg-stone-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-stone-800 disabled:opacity-60 cursor-pointer transition-colors"
-      >
+      <button type="submit" disabled={saving} className="btn-primary">
         {saving && <Loader2 className="h-4 w-4 animate-spin" />}
         Save Changes
       </button>

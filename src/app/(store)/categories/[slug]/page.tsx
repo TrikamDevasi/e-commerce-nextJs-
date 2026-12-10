@@ -88,30 +88,27 @@ export default async function CategoryPage({
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 space-y-8">
+    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-8 space-y-[30px]">
       <nav
         aria-label="Breadcrumb"
-        className="flex items-center gap-1.5 text-xs text-stone-500"
+        className="flex items-center gap-1.5 text-xs text-[#A1A1AA]"
       >
-        <Link href="/" className="hover:text-stone-900">
+        <Link href="/" className="hover:text-[#FDFDFD]">
           Home
         </Link>
         <ChevronRight className="h-3.5 w-3.5" />
-        <Link href="/products" className="hover:text-stone-900">
+        <Link href="/products" className="hover:text-[#FDFDFD]">
           Catalog
         </Link>
         <ChevronRight className="h-3.5 w-3.5" />
-        <span className="font-medium text-stone-900">{activeCategory.name}</span>
+        <span className="text-[#FDFDFD]">{activeCategory.name}</span>
       </nav>
 
-      <div className="space-y-2">
-        <p className="text-xs font-semibold uppercase tracking-widest text-amber-800">
-          Department
-        </p>
-        <h1 className="font-display text-3xl font-semibold tracking-tight text-stone-950 sm:text-4xl">
+      <div className="space-y-3 border-b border-[#374151] pb-6">
+        <h1 className="font-display text-[48px] sm:text-[64px] font-black leading-[0.95] text-[#FDFDFD]">
           {activeCategory.name}
         </h1>
-        <p className="max-w-2xl text-sm text-stone-600 sm:text-base">
+        <p className="max-w-2xl text-[16px] font-light text-[#A1A1AA]">
           {activeCategory.description}
         </p>
       </div>

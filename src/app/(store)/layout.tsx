@@ -22,7 +22,7 @@ export default async function StoreLayout({
       isAuthenticated={Boolean(user)}
       initialWishlistIds={user?.wishlist ?? []}
     >
-      <div className="flex min-h-screen flex-col bg-[#fafaf9]">
+      <div className="flex min-h-screen flex-col bg-[#212121] text-[#FDFDFD]">
         <Navbar
           categories={categories}
           user={

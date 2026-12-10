@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ArrowRight, Package } from "lucide-react";
-import { OrderStatusBadge, PaymentStatusBadge } from "@/components/store/OrderStatusBadge";
+import {
+  OrderStatusBadge,
+  PaymentStatusBadge,
+} from "@/components/store/OrderStatusBadge";
 import { DatabaseUnavailableState } from "@/components/store/DatabaseUnavailableState";
 import { getCurrentUser } from "@/lib/auth";
 import { connectDB } from "@/lib/db";
@@ -33,38 +36,27 @@ export default async function OrdersPage() {
   }
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 space-y-8">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-amber-800">
-            Orders
-          </p>
-          <h1 className="mt-1 font-display text-3xl font-semibold tracking-tight text-stone-950">
-            Order History
-          </h1>
-        </div>
-        <Link
-          href="/products"
-          className="rounded-lg border border-stone-300 bg-white px-4 py-2 text-xs font-medium text-stone-900 hover:bg-stone-50"
-        >
+    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-8 space-y-[30px]">
+      <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[#374151] pb-5">
+        <h1 className="font-display text-[48px] sm:text-[64px] font-black leading-[0.95] text-[#FDFDFD]">
+          Order History
+        </h1>
+        <Link href="/products" className="btn-secondary">
           Continue Shopping
         </Link>
       </div>
 
       {orders.length === 0 ? (
-        <div className="rounded-2xl border border-stone-200 bg-white px-6 py-16 text-center">
-          <Package className="mx-auto mb-3 h-10 w-10 text-stone-400" />
-          <h2 className="font-display text-xl font-medium text-stone-950">
+        <div className="ds-card px-6 py-16 text-center">
+          <Package className="mx-auto mb-3 h-8 w-8 text-[#A1A1AA]" />
+          <h2 className="font-display text-3xl font-black text-[#FDFDFD]">
             No orders placed yet
           </h2>
-          <p className="mt-1 text-sm text-stone-500">
+          <p className="mt-1.5 text-sm font-light text-[#A1A1AA]">
             Once you complete a checkout, your orders and tracking status will
             appear here.
           </p>
-          <Link
-            href="/products"
-            className="mt-6 inline-flex items-center gap-2 rounded-lg bg-stone-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-stone-800"
-          >
+          <Link href="/products" className="btn-primary mt-6">
             Browse Catalog
             <ArrowRight className="h-4 w-4" />
           </Link>
@@ -75,14 +67,14 @@ export default async function OrdersPage() {
             <Link
               key={order._id.toString()}
               href={`/orders/${order._id.toString()}`}
-              className="block rounded-xl border border-stone-200 bg-white p-5 transition-colors hover:border-stone-300"
+              className="block ds-card p-5 transition-colors hover:border-[#FDFDFD]/50"
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <p className="font-mono text-sm font-semibold text-stone-950">
+                  <p className="font-mono text-sm font-medium text-[#FDFDFD]">
                     {order.orderNumber}
                   </p>
-                  <p className="mt-0.5 text-xs text-stone-500">
+                  <p className="mt-1 text-xs font-light text-[#A1A1AA]">
                     Placed on{" "}
                     {new Date(order.createdAt).toLocaleDateString("en-US", {
                       month: "short",
@@ -96,7 +88,7 @@ export default async function OrdersPage() {
                 <div className="flex flex-wrap items-center gap-2.5">
                   <OrderStatusBadge status={order.status} />
                   <PaymentStatusBadge status={order.paymentStatus} />
-                  <span className="font-display text-base font-semibold text-stone-950 pl-2">
+                  <span className="font-mono text-base font-medium text-[#FDFDFD] pl-2">
                     {formatCurrency(order.total)}
                   </span>
                 </div>

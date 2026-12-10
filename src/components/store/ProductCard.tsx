@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Heart, ShoppingBag, Star } from "lucide-react";
+import { Heart, Plus, Star } from "lucide-react";
 import { useStore } from "@/components/store/StoreProviders";
 import { formatCurrency, getStockStatus } from "@/lib/format";
 import type { ProductDTO } from "@/types/store";
@@ -18,8 +18,8 @@ export function ProductCard({ product }: ProductCardProps) {
   const primaryImage = product.images[0] ?? "/images/products/table-lamp.svg";
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-xl border border-stone-200 bg-white transition-colors duration-200 hover:border-stone-300">
-      <div className="relative aspect-square overflow-hidden bg-stone-100">
+    <article className="group flex flex-col rounded-[8px] border border-[#374151] bg-[#212121] p-4 transition-colors duration-150 hover:border-[#FDFDFD]/50">
+      <div className="relative aspect-square overflow-hidden rounded-[4px] border border-[#374151] bg-[#1A1A1A]">
         <Link
           href={`/products/${product.slug}`}
           className="block h-full w-full focus:outline-none"
@@ -29,24 +29,24 @@ export function ProductCard({ product }: ProductCardProps) {
             alt={product.name}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-            className="object-cover transition-opacity duration-200 group-hover:opacity-95"
+            className="object-cover transition-opacity duration-150 group-hover:opacity-90"
           />
         </Link>
 
-        <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
+        <div className="absolute left-2.5 top-2.5 flex flex-wrap gap-1.5">
           {product.badge && (
-            <span className="rounded-md bg-stone-900/90 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-xs">
+            <span className="rounded-[4px] border border-[#374151] bg-[#212121] px-2 py-0.5 text-xs font-normal text-[#FDFDFD]">
               {product.badge}
             </span>
           )}
           {stockStatus === "out_of_stock" && (
-            <span className="rounded-md bg-rose-700 px-2.5 py-1 text-[11px] font-medium text-white">
+            <span className="rounded-[4px] border border-[#FF6B6B]/60 bg-[#212121] px-2 py-0.5 text-xs font-normal text-[#FF6B6B]">
               Sold out
             </span>
           )}
           {stockStatus === "low_stock" && (
-            <span className="rounded-md bg-amber-100 px-2.5 py-1 text-[11px] font-medium text-amber-900 border border-amber-200">
-              Only {product.stock} left
+            <span className="rounded-[4px] border border-[#9E9EFF]/50 bg-[#212121] px-2 py-0.5 text-xs font-normal text-[#9E9EFF]">
+              {product.stock} left
             </span>
           )}
         </div>
@@ -59,46 +59,48 @@ export function ProductCard({ product }: ProductCardProps) {
               ? `Remove ${product.name} from wishlist`
               : `Save ${product.name} to wishlist`
           }
-          className={`absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full border transition-colors cursor-pointer ${
+          className={`absolute right-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-[4px] border transition-colors cursor-pointer ${
             wishlisted
-              ? "border-amber-700 bg-amber-700 text-white"
-              : "border-stone-200 bg-white/95 text-stone-700 hover:border-stone-400 hover:text-stone-950"
+              ? "border-[#9E9EFF] bg-[#9E9EFF] text-[#212121]"
+              : "border-[#374151] bg-[#212121] text-[#FDFDFD] hover:border-[#FDFDFD]"
           }`}
         >
-          <Heart className={`h-4 w-4 ${wishlisted ? "fill-current" : ""}`} />
+          <Heart className={`h-3.5 w-3.5 ${wishlisted ? "fill-current" : ""}`} />
         </button>
       </div>
 
-      <div className="flex flex-1 flex-col p-4">
-        <div className="flex items-center justify-between gap-2 text-xs text-stone-500">
+      <div className="mt-4 flex flex-1 flex-col">
+        <div className="flex items-center justify-between gap-2 text-xs text-[#A1A1AA]">
           <Link
             href={`/categories/${product.categorySlug}`}
-            className="hover:text-stone-900 transition-colors truncate"
+            className="hover:text-[#9E9EFF] transition-colors truncate"
           >
             {product.categoryName}
           </Link>
           {product.reviewCount > 0 && (
-            <span className="inline-flex items-center gap-1 shrink-0 text-stone-700">
-              <Star className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />
-              <span className="font-medium">{product.ratingAverage.toFixed(1)}</span>
+            <span className="inline-flex items-center gap-1 shrink-0 text-[#FDFDFD]">
+              <Star className="h-3 w-3 fill-[#9E9EFF] text-[#9E9EFF]" />
+              <span className="font-mono text-xs">
+                {product.ratingAverage.toFixed(1)}
+              </span>
             </span>
           )}
         </div>
 
         <Link
           href={`/products/${product.slug}`}
-          className="mt-1.5 font-display text-base font-medium leading-snug text-stone-950 hover:text-amber-800 line-clamp-2 transition-colors"
+          className="mt-1.5 text-[16px] font-normal leading-snug text-[#FDFDFD] hover:text-[#9E9EFF] line-clamp-2 transition-colors"
         >
           {product.name}
         </Link>
 
-        <div className="mt-auto pt-4 flex items-center justify-between gap-2">
+        <div className="mt-auto pt-4 flex items-center justify-between gap-3">
           <div className="flex items-baseline gap-2">
-            <span className="font-display text-base font-semibold text-stone-950">
+            <span className="font-mono text-base font-medium text-[#FDFDFD]">
               {formatCurrency(product.price)}
             </span>
             {product.compareAtPrice && product.compareAtPrice > product.price && (
-              <span className="text-xs text-stone-400 line-through">
+              <span className="font-mono text-xs text-[#A1A1AA] line-through">
                 {formatCurrency(product.compareAtPrice)}
               </span>
             )}
@@ -118,10 +120,10 @@ export function ProductCard({ product }: ProductCardProps) {
                 stock: product.stock,
               })
             }
-            className="inline-flex items-center gap-1.5 rounded-lg bg-stone-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-amber-800 disabled:bg-stone-200 disabled:text-stone-500 disabled:cursor-not-allowed cursor-pointer transition-colors"
+            className="inline-flex h-9 items-center gap-1.5 rounded-none bg-[#FDFDFD] px-3 text-[14.688px] font-normal text-[#212121] hover:bg-[#9E9EFF] disabled:bg-[#374151] disabled:text-[#A1A1AA] disabled:cursor-not-allowed cursor-pointer transition-colors"
           >
-            <ShoppingBag className="h-3.5 w-3.5" />
-            {stockStatus === "out_of_stock" ? "Sold Out" : "Add"}
+            <Plus className="h-3.5 w-3.5" />
+            {stockStatus === "out_of_stock" ? "Sold out" : "Add"}
           </button>
         </div>
       </div>

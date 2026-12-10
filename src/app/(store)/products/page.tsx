@@ -72,17 +72,14 @@ export default async function ProductsPage({
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 space-y-8">
-      <div className="space-y-2">
-        <p className="text-xs font-semibold uppercase tracking-widest text-amber-800">
-          Storefront Catalog
-        </p>
-        <h1 className="font-display text-3xl font-semibold tracking-tight text-stone-950 sm:text-4xl">
+    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-8 space-y-[30px]">
+      <div className="space-y-3 border-b border-[#374151] pb-6">
+        <h1 className="font-display text-[48px] sm:text-[64px] font-black leading-[0.95] text-[#FDFDFD]">
           All Objects
         </h1>
-        <p className="max-w-2xl text-sm text-stone-600 sm:text-base">
-          Filter by department, stock status, or price range to find everyday
-          pieces for your desk, kitchen, and home.
+        <p className="max-w-2xl text-[16px] font-light text-[#A1A1AA]">
+          Filter by department, stock status, or price range across the studio
+          collection.
         </p>
       </div>
 

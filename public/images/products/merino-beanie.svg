@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
-  <rect width="600" height="600" fill="#F5F3EF"/>
-  <ellipse cx="300" cy="462" rx="150" ry="20" fill="#E5E0D7"/>
-  <path d="M150 355C150 218 212 145 300 145C388 145 450 218 450 355H150Z" fill="#9A3412"/>
-  <path d="M210 155C232 210 238 280 238 355M265 147C272 210 274 280 274 355M335 147C328 210 326 280 326 355M390 155C368 210 362 280 362 355" stroke="#7C2D12" stroke-width="5" opacity="0.55"/>
-  <rect x="135" y="345" width="330" height="86" rx="18" fill="#7C2D12" stroke="#431407" stroke-width="3"/>
-  <path d="M170 355V420M205 355V420M240 355V420M275 355V420M310 355V420M345 355V420M380 355V420M415 355V420" stroke="#9A3412" stroke-width="5" stroke-linecap="round"/>
-  <circle cx="300" cy="140" r="24" fill="#9A3412" stroke="#7C2D12" stroke-width="4"/>
+  <rect width="600" height="600" fill="#1A1A1A"/>
+  <ellipse cx="300" cy="462" rx="150" ry="18" fill="#111111"/>
+  <path d="M150 355C150 218 212 145 300 145C388 145 450 218 450 355H150Z" fill="#52525B"/>
+  <path d="M210 155C232 210 238 280 238 355M265 147C272 210 274 280 274 355M335 147C328 210 326 280 326 355M390 155C368 210 362 280 362 355" stroke="#3F3F46" stroke-width="5"/>
+  <rect x="135" y="345" width="330" height="86" rx="10" fill="#3F3F46" stroke="#71717A" stroke-width="3"/>
+  <path d="M170 355V420M205 355V420M240 355V420M275 355V420M310 355V420M345 355V420M380 355V420M415 355V420" stroke="#71717A" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="300" cy="140" r="22" fill="#9E9EFF"/>
 </svg>

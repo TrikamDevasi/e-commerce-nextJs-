@@ -50,20 +50,20 @@ export function LoginForm() {
   }
 
   return (
-    <div className="rounded-xl border border-stone-200 bg-white p-6 sm:p-8 shadow-sm">
+    <div className="ds-card p-6 sm:p-8">
       <div className="mb-6">
-        <h1 className="font-display text-2xl font-semibold tracking-tight text-stone-950">
-          Welcome back
+        <h1 className="font-display text-4xl font-black leading-[0.95] text-[#FDFDFD]">
+          Sign in
         </h1>
-        <p className="mt-1.5 text-sm text-stone-600">
-          Sign in to manage orders, saved items, and checkout preferences.
+        <p className="mt-2 text-sm font-light text-[#A1A1AA]">
+          Manage orders, saved items, and checkout preferences.
         </p>
       </div>
 
       {error && (
         <div
           role="alert"
-          className="mb-5 flex items-start gap-2.5 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-3 text-sm text-rose-800"
+          className="mb-5 flex items-start gap-2.5 rounded-[4px] border border-[#FF6B6B] px-3.5 py-3 text-sm text-[#FF6B6B]"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
           <span>{error}</span>
@@ -74,7 +74,7 @@ export function LoginForm() {
         <div>
           <label
             htmlFor="login-email"
-            className="block text-sm font-medium text-stone-800 mb-1.5"
+            className="block text-xs text-[#A1A1AA] mb-1.5"
           >
             Email address
           </label>
@@ -86,14 +86,14 @@ export function LoginForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
-            className="w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-950 placeholder:text-stone-400 focus:border-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-900/10"
+            className="ds-input"
           />
         </div>
 
         <div>
           <label
             htmlFor="login-password"
-            className="block text-sm font-medium text-stone-800 mb-1.5"
+            className="block text-xs text-[#A1A1AA] mb-1.5"
           >
             Password
           </label>
@@ -106,13 +106,13 @@ export function LoginForm() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter your password"
-              className="w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2.5 pr-10 text-sm text-stone-950 placeholder:text-stone-400 focus:border-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-900/10"
+              className="ds-input pr-10"
             />
             <button
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
               aria-label={showPassword ? "Hide password" : "Show password"}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-stone-500 hover:text-stone-800 cursor-pointer"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-[#A1A1AA] hover:text-[#FDFDFD] cursor-pointer"
             >
               {showPassword ? (
                 <EyeOff className="h-4 w-4" />
@@ -123,11 +123,7 @@ export function LoginForm() {
           </div>
         </div>
 
-        <button
-          type="submit"
-          disabled={submitting}
-          className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-stone-900 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-stone-800 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
-        >
+        <button type="submit" disabled={submitting} className="btn-primary w-full mt-2">
           {submitting ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -142,7 +138,7 @@ export function LoginForm() {
         </button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-stone-600">
+      <p className="mt-6 text-center text-sm font-light text-[#A1A1AA]">
         New to Kanso Market?{" "}
         <Link
           href={
@@ -150,7 +146,7 @@ export function LoginForm() {
               ? `/register?next=${encodeURIComponent(safeNext)}`
               : "/register"
           }
-          className="font-medium text-amber-800 hover:text-amber-700 underline underline-offset-4"
+          className="text-[#9E9EFF] hover:underline"
         >
           Create an account
         </Link>

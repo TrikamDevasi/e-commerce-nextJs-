@@ -36,12 +36,12 @@ export function CancelOrderButton({ orderId }: { orderId: string }) {
         type="button"
         disabled={loading}
         onClick={handleCancel}
-        className="inline-flex items-center gap-2 rounded-lg border border-rose-300 bg-rose-50 px-4 py-2 text-xs font-medium text-rose-800 hover:bg-rose-100 disabled:opacity-50 cursor-pointer transition-colors"
+        className="inline-flex h-10 items-center gap-2 rounded-[4px] border border-[#FF6B6B] bg-transparent px-4 text-xs font-normal text-[#FF6B6B] hover:bg-[#FF6B6B]/10 disabled:opacity-50 cursor-pointer transition-colors"
       >
         {loading && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
         Cancel Pending Order
       </button>
-      {error && <p className="text-xs text-rose-700">{error}</p>}
+      {error && <p className="text-xs text-[#FF6B6B]">{error}</p>}
     </div>
   );
 }

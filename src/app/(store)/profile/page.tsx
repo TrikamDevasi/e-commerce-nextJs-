@@ -17,20 +17,12 @@ export default async function ProfilePage() {
   }
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 space-y-8">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-amber-800">
-            Account
-          </p>
-          <h1 className="mt-1 font-display text-3xl font-semibold tracking-tight text-stone-950">
-            Customer Profile
-          </h1>
-        </div>
-        <Link
-          href="/orders"
-          className="rounded-lg border border-stone-300 bg-white px-4 py-2 text-xs font-medium text-stone-900 hover:bg-stone-50"
-        >
+    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-8 space-y-[30px]">
+      <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[#374151] pb-5">
+        <h1 className="font-display text-[48px] sm:text-[64px] font-black leading-[0.95] text-[#FDFDFD]">
+          Customer Profile
+        </h1>
+        <Link href="/orders" className="btn-secondary">
           View Order History
         </Link>
       </div>

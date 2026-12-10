@@ -1,32 +1,36 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Outfit, Work_Sans } from "next/font/google";
+import {
+  Barlow_Condensed,
+  Hanken_Grotesk,
+  JetBrains_Mono,
+} from "next/font/google";
 import "./globals.css";
 
-const outfit = Outfit({
-  variable: "--font-outfit",
+const barlowCondensed = Barlow_Condensed({
+  variable: "--font-barlow-condensed",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["700", "800", "900"],
 });
 
-const workSans = Work_Sans({
-  variable: "--font-work-sans",
+const hankenGrotesk = Hanken_Grotesk({
+  variable: "--font-hanken-grotesk",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["300", "400", "500", "600", "700"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "Kanso Market — Curated Everyday Objects",
-    template: "%s | Kanso Market",
+    default: "Kanso Market — Everyday Objects",
+    template: "%s — Kanso Market",
   },
   description:
-    "Modern e-commerce storefront featuring thoughtfully designed lighting, homeware, workspace essentials, and everyday carry.",
+    "Stark, architectural e-commerce storefront for workspace instruments, lighting, kitchenware, and everyday carry.",
 };
 
 export default function RootLayout({
@@ -37,9 +41,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${outfit.variable} ${workSans.variable} ${jetbrainsMono.variable} h-full`}
+      className={`${barlowCondensed.variable} ${hankenGrotesk.variable} ${jetbrainsMono.variable} h-full`}
     >
-      <body className="min-h-full flex flex-col bg-[#fafaf9] text-stone-950 selection:bg-amber-100 selection:text-stone-950">
+      <body className="min-h-full flex flex-col bg-[#212121] text-[#FDFDFD]">
         {children}
       </body>
     </html>

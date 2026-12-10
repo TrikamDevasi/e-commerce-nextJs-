@@ -10,7 +10,7 @@ export default function LoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="h-80 rounded-xl border border-stone-200 bg-white animate-pulse" />
+        <div className="h-80 rounded-[8px] border border-[#374151] bg-[#212121]" />
       }
     >
       <LoginForm />
