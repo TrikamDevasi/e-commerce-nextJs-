@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 import { CatalogExplorer } from "@/components/store/CatalogExplorer";
+import { DatabaseUnavailableState } from "@/components/store/DatabaseUnavailableState";
 import {
   getActiveCategoriesWithCounts,
   queryStoreProducts,
@@ -24,14 +25,18 @@ export async function generateMetadata({
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
-  const { slug } = await params;
-  const categories = await getActiveCategoriesWithCounts();
-  const cat = categories.find((c) => c.slug === slug);
-  if (!cat) return { title: "Category Not Found" };
-  return {
-    title: cat.name,
-    description: cat.description,
-  };
+  try {
+    const { slug } = await params;
+    const categories = await getActiveCategoriesWithCounts();
+    const cat = categories.find((c) => c.slug === slug);
+    if (!cat) return { title: "Category Not Found" };
+    return {
+      title: cat.name,
+      description: cat.description,
+    };
+  } catch {
+    return { title: "Category" };
+  }
 }
 
 export default async function CategoryPage({
@@ -41,11 +46,14 @@ export default async function CategoryPage({
   params: Promise<{ slug: string }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const [{ slug }, sp, categories] = await Promise.all([
-    params,
-    searchParams,
-    getActiveCategoriesWithCounts(),
-  ]);
+  const [{ slug }, sp] = await Promise.all([params, searchParams]);
+  let categories: Awaited<ReturnType<typeof getActiveCategoriesWithCounts>> = [];
+  try {
+    categories = await getActiveCategoriesWithCounts();
+  } catch (error) {
+    console.error("[CategoryPage] Failed to load categories:", error);
+    return <DatabaseUnavailableState title="Department unavailable" />;
+  }
 
   const activeCategory = categories.find((c) => c.slug === slug);
   if (!activeCategory) {
@@ -62,16 +70,22 @@ export default async function CategoryPage({
   const inStock = sp.inStock === "true";
   const page = typeof sp.page === "string" ? Number(sp.page) || 1 : 1;
 
-  const result = await queryStoreProducts({
-    q,
-    category: slug,
-    sort,
-    minPrice: minPriceStr ? Number(minPriceStr) : undefined,
-    maxPrice: maxPriceStr ? Number(maxPriceStr) : undefined,
-    inStock,
-    page,
-    limit: 12,
-  });
+  let result: Awaited<ReturnType<typeof queryStoreProducts>>;
+  try {
+    result = await queryStoreProducts({
+      q,
+      category: slug,
+      sort,
+      minPrice: minPriceStr ? Number(minPriceStr) : undefined,
+      maxPrice: maxPriceStr ? Number(maxPriceStr) : undefined,
+      inStock,
+      page,
+      limit: 12,
+    });
+  } catch (error) {
+    console.error("[CategoryPage] Failed to query products:", error);
+    return <DatabaseUnavailableState title="Department products unavailable" />;
+  }
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 space-y-8">

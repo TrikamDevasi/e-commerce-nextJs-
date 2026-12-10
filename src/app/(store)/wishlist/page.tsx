@@ -17,12 +17,16 @@ export default async function WishlistPage() {
   let initialProducts: ProductDTO[] = [];
 
   if (user && user.wishlist.length > 0) {
-    await connectDB();
-    const docs = await ProductModel.find({
-      _id: { $in: user.wishlist },
-      isActive: true,
-    }).lean();
-    initialProducts = docs.map((d) => serializeProduct(d as IProduct));
+    try {
+      await connectDB();
+      const docs = await ProductModel.find({
+        _id: { $in: user.wishlist },
+        isActive: true,
+      }).lean();
+      initialProducts = docs.map((d) => serializeProduct(d as IProduct));
+    } catch (error) {
+      console.error("[WishlistPage] Failed to load wishlist:", error);
+    }
   }
 
   return (

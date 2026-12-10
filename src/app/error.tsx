@@ -20,6 +20,11 @@ export default function GlobalError({
       <p className="mt-2 max-w-md text-sm text-stone-600">
         {error.message || "An unexpected error occurred while loading this page."}
       </p>
+      {error.digest && (
+        <p className="mt-2 font-mono text-xs text-stone-400">
+          Digest: {error.digest}
+        </p>
+      )}
       <div className="mt-6 flex gap-3">
         <button
           type="button"

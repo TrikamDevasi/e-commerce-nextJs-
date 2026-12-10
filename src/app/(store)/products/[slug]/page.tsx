@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 import { ProductCard } from "@/components/store/ProductCard";
 import { ProductDetailClient } from "@/components/store/ProductDetailClient";
+import { DatabaseUnavailableState } from "@/components/store/DatabaseUnavailableState";
 import { getCurrentUser } from "@/lib/auth";
 import { getProductBySlugWithReviews } from "@/lib/services/catalog";
 
@@ -14,15 +15,19 @@ export async function generateMetadata({
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
-  const { slug } = await params;
-  const { product } = await getProductBySlugWithReviews(slug);
-  if (!product) {
-    return { title: "Product Not Found" };
+  try {
+    const { slug } = await params;
+    const { product } = await getProductBySlugWithReviews(slug);
+    if (!product) {
+      return { title: "Product Not Found" };
+    }
+    return {
+      title: product.name,
+      description: product.description.slice(0, 155),
+    };
+  } catch {
+    return { title: "Product" };
   }
-  return {
-    title: product.name,
-    description: product.description.slice(0, 155),
-  };
 }
 
 export default async function ProductDetailPage({
@@ -31,10 +36,19 @@ export default async function ProductDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const [{ product, reviews, related }, user] = await Promise.all([
-    getProductBySlugWithReviews(slug),
-    getCurrentUser(),
-  ]);
+  let data: Awaited<ReturnType<typeof getProductBySlugWithReviews>>;
+  let user: Awaited<ReturnType<typeof getCurrentUser>> = null;
+  try {
+    [data, user] = await Promise.all([
+      getProductBySlugWithReviews(slug),
+      getCurrentUser(),
+    ]);
+  } catch (error) {
+    console.error("[ProductDetailPage] Failed to load product:", error);
+    return <DatabaseUnavailableState title="Product details unavailable" />;
+  }
+
+  const { product, reviews, related } = data;
 
   if (!product) {
     notFound();

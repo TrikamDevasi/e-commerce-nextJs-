@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CatalogExplorer } from "@/components/store/CatalogExplorer";
+import { DatabaseUnavailableState } from "@/components/store/DatabaseUnavailableState";
 import {
   getActiveCategoriesWithCounts,
   queryStoreProducts,
@@ -38,19 +39,37 @@ export default async function ProductsPage({
   const inStock = params.inStock === "true";
   const page = typeof params.page === "string" ? Number(params.page) || 1 : 1;
 
-  const [categories, result] = await Promise.all([
-    getActiveCategoriesWithCounts(),
-    queryStoreProducts({
-      q,
-      category,
-      sort,
-      minPrice: minPriceStr ? Number(minPriceStr) : undefined,
-      maxPrice: maxPriceStr ? Number(maxPriceStr) : undefined,
-      inStock,
-      page,
-      limit: 12,
-    }),
-  ]);
+  let categories: Awaited<ReturnType<typeof getActiveCategoriesWithCounts>> = [];
+  let result: Awaited<ReturnType<typeof queryStoreProducts>> = {
+    products: [],
+    total: 0,
+    page: 1,
+    totalPages: 1,
+  };
+  let dbUnavailable = false;
+
+  try {
+    [categories, result] = await Promise.all([
+      getActiveCategoriesWithCounts(),
+      queryStoreProducts({
+        q,
+        category,
+        sort,
+        minPrice: minPriceStr ? Number(minPriceStr) : undefined,
+        maxPrice: maxPriceStr ? Number(maxPriceStr) : undefined,
+        inStock,
+        page,
+        limit: 12,
+      }),
+    ]);
+  } catch (error) {
+    console.error("[ProductsPage] Failed to load catalog:", error);
+    dbUnavailable = true;
+  }
+
+  if (dbUnavailable) {
+    return <DatabaseUnavailableState title="Catalog temporarily unavailable" />;
+  }
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 space-y-8">

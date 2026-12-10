@@ -354,43 +354,56 @@ export async function ensureCatalogSeeded(): Promise<void> {
     const categoryMap = new Map<string, { _id: unknown; name: string }>();
 
     for (const cat of INITIAL_CATEGORIES) {
-      const created = await CategoryModel.findOneAndUpdate(
-        { slug: cat.slug },
-        { $setOnInsert: { ...cat, isActive: true } },
-        { upsert: true, returnDocument: "after" }
-      );
-      categoryMap.set(cat.slug, { _id: created._id, name: created.name });
+      let created = await CategoryModel.findOne({ slug: cat.slug }).lean();
+      if (!created) {
+        try {
+          created = await CategoryModel.findOneAndUpdate(
+            { slug: cat.slug },
+            { $setOnInsert: { ...cat, isActive: true } },
+            { upsert: true, returnDocument: "after" }
+          ).lean();
+        } catch {
+          created = await CategoryModel.findOne({ slug: cat.slug }).lean();
+        }
+      }
+      if (created) {
+        categoryMap.set(cat.slug, { _id: created._id, name: created.name });
+      }
     }
 
     for (const prod of INITIAL_PRODUCTS) {
       const catRef = categoryMap.get(prod.categorySlug);
       if (!catRef) continue;
-      await ProductModel.findOneAndUpdate(
-        { slug: prod.slug },
-        {
-          $setOnInsert: {
-            name: prod.name,
-            slug: prod.slug,
-            sku: prod.sku,
-            description: prod.description,
-            price: prod.price,
-            compareAtPrice: prod.compareAtPrice ?? null,
-            category: catRef._id,
-            categorySlug: prod.categorySlug,
-            categoryName: catRef.name,
-            images: prod.images,
-            stock: prod.stock,
-            lowStockThreshold: prod.lowStockThreshold,
-            badge: prod.badge,
-            ratingAverage: prod.ratingAverage,
-            reviewCount: prod.reviewCount,
-            isFeatured: prod.isFeatured,
-            isActive: true,
-            specs: prod.specs,
+      try {
+        await ProductModel.findOneAndUpdate(
+          { slug: prod.slug },
+          {
+            $setOnInsert: {
+              name: prod.name,
+              slug: prod.slug,
+              sku: prod.sku,
+              description: prod.description,
+              price: prod.price,
+              compareAtPrice: prod.compareAtPrice ?? null,
+              category: catRef._id,
+              categorySlug: prod.categorySlug,
+              categoryName: catRef.name,
+              images: prod.images,
+              stock: prod.stock,
+              lowStockThreshold: prod.lowStockThreshold,
+              badge: prod.badge,
+              ratingAverage: prod.ratingAverage,
+              reviewCount: prod.reviewCount,
+              isFeatured: prod.isFeatured,
+              isActive: true,
+              specs: prod.specs,
+            },
           },
-        },
-        { upsert: true }
-      );
+          { upsert: true }
+        );
+      } catch {
+        // Ignore concurrent cold-start duplicate key races
+      }
     }
   })().finally(() => {
     seedPromise = null;

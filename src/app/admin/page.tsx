@@ -9,6 +9,7 @@ import {
   Users,
 } from "lucide-react";
 import { OrderStatusBadge } from "@/components/store/OrderStatusBadge";
+import { DatabaseUnavailableState } from "@/components/store/DatabaseUnavailableState";
 import { formatCurrency } from "@/lib/format";
 import { getAdminDashboardMetrics } from "@/lib/services/admin";
 
@@ -19,7 +20,13 @@ export const metadata: Metadata = {
 };
 
 export default async function AdminOverviewPage() {
-  const metrics = await getAdminDashboardMetrics();
+  let metrics: Awaited<ReturnType<typeof getAdminDashboardMetrics>>;
+  try {
+    metrics = await getAdminDashboardMetrics();
+  } catch (error) {
+    console.error("[AdminOverviewPage] Failed to load metrics:", error);
+    return <DatabaseUnavailableState title="Admin metrics unavailable" />;
+  }
   const maxDailyRevenue = Math.max(
     1,
     ...metrics.dailySeries.map((day) => day.revenue)

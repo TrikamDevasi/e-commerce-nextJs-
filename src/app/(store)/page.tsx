@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, CheckCircle2, Layers, Shield, Truck } from "lucide-react";
 import { ProductCard } from "@/components/store/ProductCard";
+import { DatabaseUnavailableState } from "@/components/store/DatabaseUnavailableState";
 import {
   getActiveCategoriesWithCounts,
   queryStoreProducts,
@@ -11,11 +12,35 @@ import { formatCurrency } from "@/lib/format";
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [categories, featuredResult, latestResult] = await Promise.all([
-    getActiveCategoriesWithCounts(),
-    queryStoreProducts({ featured: true, limit: 4, sort: "featured" }),
-    queryStoreProducts({ limit: 8, sort: "newest" }),
-  ]);
+  let categories: Awaited<ReturnType<typeof getActiveCategoriesWithCounts>> = [];
+  let featuredResult: Awaited<ReturnType<typeof queryStoreProducts>> = {
+    products: [],
+    total: 0,
+    page: 1,
+    totalPages: 1,
+  };
+  let latestResult: Awaited<ReturnType<typeof queryStoreProducts>> = {
+    products: [],
+    total: 0,
+    page: 1,
+    totalPages: 1,
+  };
+  let dbUnavailable = false;
+
+  try {
+    [categories, featuredResult, latestResult] = await Promise.all([
+      getActiveCategoriesWithCounts(),
+      queryStoreProducts({ featured: true, limit: 4, sort: "featured" }),
+      queryStoreProducts({ limit: 8, sort: "newest" }),
+    ]);
+  } catch (error) {
+    console.error("[HomePage] Failed to load catalog:", error);
+    dbUnavailable = true;
+  }
+
+  if (dbUnavailable) {
+    return <DatabaseUnavailableState title="Storefront catalog unavailable" />;
+  }
 
   const spotlight = featuredResult.products[0] ?? latestResult.products[0];
 

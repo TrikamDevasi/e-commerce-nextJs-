@@ -119,7 +119,9 @@ export async function getCurrentUser(): Promise<SafeUser | null> {
       },
       wishlist: (user.wishlist ?? []).map((id) => id.toString()),
       isActive: user.isActive,
-      createdAt: user.createdAt.toISOString(),
+      createdAt: user.createdAt
+        ? new Date(user.createdAt).toISOString()
+        : new Date().toISOString(),
     };
   } catch {
     return null;

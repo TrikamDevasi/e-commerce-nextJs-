@@ -2,14 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ArrowRight, Package } from "lucide-react";
-import {
-  OrderStatusBadge,
-  PaymentStatusBadge,
-} from "@/components/store/OrderStatusBadge";
+import { OrderStatusBadge, PaymentStatusBadge } from "@/components/store/OrderStatusBadge";
+import { DatabaseUnavailableState } from "@/components/store/DatabaseUnavailableState";
 import { getCurrentUser } from "@/lib/auth";
 import { connectDB } from "@/lib/db";
 import { formatCurrency } from "@/lib/format";
-import { OrderModel } from "@/models/Order";
+import { OrderModel, type IOrder } from "@/models/Order";
 
 export const dynamic = "force-dynamic";
 
@@ -23,10 +21,16 @@ export default async function OrdersPage() {
     redirect("/login?next=/orders");
   }
 
-  await connectDB();
-  const orders = await OrderModel.find({ user: user.id })
-    .sort({ createdAt: -1 })
-    .lean();
+  let orders: IOrder[] = [];
+  try {
+    await connectDB();
+    orders = (await OrderModel.find({ user: user.id })
+      .sort({ createdAt: -1 })
+      .lean()) as IOrder[];
+  } catch (error) {
+    console.error("[OrdersPage] Failed to load orders:", error);
+    return <DatabaseUnavailableState title="Order history unavailable" />;
+  }
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 space-y-8">

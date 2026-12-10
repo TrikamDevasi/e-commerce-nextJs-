@@ -9,10 +9,11 @@ import {
   OrderStatusBadge,
   PaymentStatusBadge,
 } from "@/components/store/OrderStatusBadge";
+import { DatabaseUnavailableState } from "@/components/store/DatabaseUnavailableState";
 import { getCurrentUser } from "@/lib/auth";
 import { connectDB } from "@/lib/db";
 import { formatCurrency } from "@/lib/format";
-import { OrderModel } from "@/models/Order";
+import { OrderModel, type IOrder } from "@/models/Order";
 
 export const dynamic = "force-dynamic";
 
@@ -35,8 +36,15 @@ export default async function OrderDetailPage({
     notFound();
   }
 
-  await connectDB();
-  const order = await OrderModel.findById(id).lean();
+  let order: IOrder | null = null;
+  try {
+    await connectDB();
+    order = (await OrderModel.findById(id).lean()) as IOrder | null;
+  } catch (error) {
+    console.error("[OrderDetailPage] Failed to load order:", error);
+    return <DatabaseUnavailableState title="Order details unavailable" />;
+  }
+
   if (!order) {
     notFound();
   }
